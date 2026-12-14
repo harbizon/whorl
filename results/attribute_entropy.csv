@@ -1,0 +1,23 @@
+attribute,label,entropy_bits,normalized_entropy,distinct_values,top_value_share
+userAgent,User agent,4.6022,0.5133,69,0.188
+platform,Platform,2.1647,0.2414,6,0.342
+vendor,Vendor / engine,1.0291,0.1148,4,0.788
+languages,Languages,3.1999,0.3569,14,0.248
+timezone,Time zone,0.6859,0.0765,10,0.914
+screen,Screen resolution,4.8033,0.5357,68,0.17
+screenFrame,Screen frame (taskbar),1.6414,0.1831,7,0.6
+pixelRatio,Pixel ratio,3.0709,0.3425,15,0.204
+colorDepth,Color depth,0.2043,0.0228,2,0.968
+mediaPrefs,Display preferences,1.9479,0.2173,8,0.424
+hardwareConcurrency,CPU cores,1.727,0.1926,6,0.602
+deviceMemory,Device memory (GB),1.3069,0.1458,3,0.634
+touch,Touch support,0.9744,0.1087,2,0.594
+webgl,WebGL GPU,4.2438,0.4733,30,0.14
+misc,CPU arch / PDF viewer,1.762,0.1965,5,0.44
+canvas,Canvas rendering,5.4722,0.6103,105,0.08
+audio,Audio signal,1.6861,0.1881,6,0.618
+fontPreferences,Text metrics,5.6446,0.6296,112,0.106
+math,Math precision,1.8403,0.2053,6,0.46
+fonts,Installed fonts,3.3912,0.3782,60,0.43
+plugins,Plugins,0.9999,0.1115,2,0.506
+storage,Storage & cookies,0.3195,0.0356,2,0.942

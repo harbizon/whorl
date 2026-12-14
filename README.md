@@ -1,0 +1,140 @@
+# FingerprintLab
+
+**How trackable is your browser without cookies, and how much do privacy defenses help?**
+
+FingerprintLab is a Data Privacy course project. It reads 22 attributes of a visitor's browser (screen, fonts, GPU, canvas and audio rendering, time zone…), measures how identifying each one is, and evaluates two anti-fingerprinting defenses (**normalization** and **noise**) with numbers: entropy in bits, uniqueness percentage, anonymity sets and re-identification rate, before vs after.
+
+![Dashboard](docs/screenshots/dashboard.png)
+
+---
+
+## Quick start (2 minutes)
+
+Requirements: **Python 3.9 or newer**. Nothing else to install: the backend uses only the Python standard library and the frontend has no build step.
+
+```bash
+git clone https://github.com/harbizon/fingerprintlab.git
+cd fingerprintlab
+python run.py            # on some systems: python3 run.py
+```
+
+The browser opens at <http://localhost:8000>. Press **Scan my browser**.
+
+On the first start the database is empty, so 500 **synthetic** fingerprints (seed 42) are added automatically and labelled as synthetic everywhere. That way every number and chart exists before any real person participates.
+
+### Other commands
+
+```bash
+python -m fplab serve --port 8000              # start the server (no browser)
+python -m fplab serve --host 0.0.0.0           # let classmates on the same Wi-Fi join: http://<your-PC-IP>:8000
+python -m fplab seed --n 500 --seed 42 --replace   # (re)create the synthetic dataset
+python -m fplab report --source all            # write results/ (tables, CSV, SVG charts) for the report
+python -m fplab report --source real           # results from real (consenting) participants only
+python -m fplab clear --source real            # delete all real contributions (e.g. at course end)
+python -m fplab export-static                  # rebuild web/data/demo.json for the serverless demo
+python -m unittest -v                          # run the 24 automated tests
+```
+
+### Serverless demo
+
+Opening `web/index.html` through any static web host (without the Python server) runs **demo mode**: your browser is compared with the 500 synthetic fingerprints in `web/data/demo.json`, and contributing is disabled.
+
+---
+
+## What it measures
+
+| Metric | Definition |
+|---|---|
+| Shannon entropy of an attribute | `H(A) = −Σ p(v) log2 p(v)` over the dataset (bits) |
+| Normalized entropy | `H(A) / log2(N)`, comparable between datasets of different size (0–1) |
+| Your bits for an attribute (surprisal) | `−log2(count(your value) / N)` |
+| Identifying information of your full fingerprint | `log2((N+1) / (matches+1))`; `log2(N+1)` bits single you out |
+| Uniqueness | share of fingerprints that appear exactly once in the dataset |
+| Anonymity set | how many fingerprints in the dataset are identical to yours (bucketed 1, 2–5, 6–50, >50) |
+| Re-identification (linkability) | share of users whose fingerprint on a second visit matches exactly one first-visit fingerprint, their own |
+
+**Two trackers are modelled.** A *naive* tracker uses all 22 attributes as observed. An *adaptive* tracker notices that randomized attributes change between visits and ignores them. Noise makes naive uniqueness look like 100% while re-identification drops to 0%, so the honest headline number is the adaptive one.
+
+## Defenses evaluated
+
+Rules are data in [`web/spec.json`](web/spec.json), implemented identically in Python ([`fplab/defense.py`](fplab/defense.py)) and JavaScript ([`web/js/core.js`](web/js/core.js)); a test checks both give the same result.
+
+| Profile | What changes | Real-world analogue |
+|---|---|---|
+| No defense | nothing | most browsers |
+| Noise only | canvas, audio and text-metric outputs get fresh random values each visit | Brave “farbling” |
+| Normalization | reduced user agent (browser + major version + OS), `UTC`, `en-US`, screen rounded to 200×100, standard fonts / plugins / GPU string, pixel ratio 1, 4 cores, 8 GB… | Tor Browser, Firefox `resistFingerprinting`, Chrome UA reduction |
+| Normalization + noise | both | Tor-style uniformity plus Brave-style randomization |
+
+## Results on the synthetic dataset (N = 500, seed 42)
+
+| Defense | Unique (adaptive tracker) | Entropy | Re-identified on 2nd visit |
+|---|---|---|---|
+| No defense | 89.8% | 8.71 bits | 89.8% |
+| Noise only | 87.0% | 8.68 bits | 87.0% (naive tracker: 0%) |
+| Normalization | 57.6% | 8.04 bits | 57.6% |
+| Normalization + noise | **22.8%** | 6.32 bits | 22.8% |
+
+Full tables: [`results/results.md`](results/results.md). These numbers come from **synthetic** data and illustrate the method; re-run `python -m fplab report --source real` once classmates have contributed. For comparison, published studies found 83.6% (Eckersley 2010, N≈470k) and 89.4% (Laperdrix et al. 2016, N≈118k) of browsers unique.
+
+---
+
+## Privacy by design
+
+* **Explicit consent.** Scanning happens in your browser and stores nothing. Data is stored only after you tick the consent box and press *Contribute*; the server rejects submissions without `consent: true` and the current privacy-notice version.
+* **Data minimisation.** Only the 22 attribute strings are stored. Long values (canvas images, font lists, math results) are reduced to short SHA-256 digests in the browser. No name, no IP address (the server does not even log requests), no cookies, no location.
+* **Local comparison.** To show “1 in N”, the browser downloads hashed frequency tables (`/api/tables`) and compares itself locally, so your fingerprint never leaves your device unless you contribute.
+* **Right to erasure.** Contributors get a random deletion code; only its hash is stored. `POST /api/delete` removes the entry.
+* **No third parties.** The vendored FingerprintJS copy had a telemetry request to a third-party CDN; it was removed. Strict Content-Security-Policy (`default-src 'self'`).
+
+## Synthetic data disclosure
+
+`fplab/synthetic.py` generates plausible fingerprints from hidden device models (Android phones, iPhones, Windows laptops, Macs, Linux PCs, and a small cluster of identical university-lab PCs), with an Iraqi-university-like locale mix. Distributions are assumptions, not measurements. Synthetic rows are stored with `source = 'synthetic'`, and the dashboard and every chart say so.
+
+## Project structure
+
+```
+run.py                 one-command start
+fplab/                 Python backend (standard library only)
+  server.py            HTTP server + JSON API, no IP logging
+  storage.py           SQLite storage (data/fingerprintlab.sqlite3)
+  metrics.py           entropy, uniqueness, anonymity sets, linkability
+  defense.py           normalization and noise defenses
+  synthetic.py         seeded synthetic dataset
+  report.py            Markdown/CSV/JSON/SVG results for the report
+web/                   frontend (plain HTML/CSS/JS, no build)
+  spec.json            the 22 attributes and defense rules (shared by Python and JS)
+  js/collector.js      turns FingerprintJS components into the 22 attributes
+  js/core.js           fingerprint ids, defenses, surprisal (mirror of the Python code)
+  js/sha256.js         SHA-256 (works on plain-http LAN addresses too)
+  js/app.js            dashboard
+  vendor/              FingerprintJS v3.4.2 (MIT), telemetry removed
+tests/                 24 tests: metrics, defenses, synthetic data, API, JS/Python parity
+results/               generated results for the report
+```
+
+## Credits and licence
+
+* Collection engine: the entropy sources of [FingerprintJS v3.4.2](https://github.com/fingerprintjs/fingerprintjs/tree/v3.4.2), © FingerprintJS, Inc., MIT licence (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). FingerprintLab adds everything else: attribute model, dataset, metrics, defenses, consent flow, server and interface.
+* FingerprintLab code: MIT licence, see [`LICENSE`](LICENSE).
+
+## References
+
+1. P. Eckersley, “How Unique Is Your Web Browser?”, *Privacy Enhancing Technologies Symposium (PETS)*, 2010.
+2. P. Laperdrix, W. Rudametkin, B. Baudry, “Beauty and the Beast: Diverting modern web browsers to build unique browser fingerprints”, *IEEE Symposium on Security and Privacy*, 2016.
+3. A. Gómez-Boix, P. Laperdrix, B. Baudry, “Hiding in the Crowd: an Analysis of the Effectiveness of Browser Fingerprinting at Large Scale”, *The Web Conference (WWW)*, 2018.
+4. P. Laperdrix, N. Bielova, B. Baudry, G. Avoine, “Browser Fingerprinting: A Survey”, *ACM Transactions on the Web*, 14(2), 2020.
+5. The Tor Project, “The Design and Implementation of the Tor Browser”, section on cross-origin fingerprinting unlinkability.
+6. Brave Software, “Fingerprinting protections” (farbling), Brave privacy documentation.
+
+---
+
+## بالعربي: التشغيل بسرعة
+
+1. نزّل Python 3.9 أو أحدث من python.org (على ويندوز فعّل خيار *Add Python to PATH*).
+2. نزّل المشروع وافتح المجلد بالطرفية واكتب: `python run.py`
+3. يفتح المتصفح على `http://localhost:8000`، اضغط **Scan my browser**.
+4. لمخرجات التقرير (جداول ورسوم): `python -m fplab report`، وتطلع بمجلد `results/`.
+5. للاختبارات: `python -m unittest -v`.
+
+البيانات الاصطناعية (500 بصمة) مكتوب عليها *synthetic* بكل مكان، وبيانات الأشخاص الحقيقيين ما تنحفظ إلا بموافقتهم الصريحة.

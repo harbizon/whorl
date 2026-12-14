@@ -1,0 +1,1463 @@
+{
+  "n": 500,
+  "bits_needed_to_single_out": 8.966,
+  "attributes": [
+    {
+      "key": "userAgent",
+      "label": "User agent",
+      "group": "Browser",
+      "entropy": 4.6022,
+      "normalized_entropy": 0.5133,
+      "distinct": 69,
+      "unique_values": 26,
+      "top_share": 0.188
+    },
+    {
+      "key": "platform",
+      "label": "Platform",
+      "group": "Browser",
+      "entropy": 2.1647,
+      "normalized_entropy": 0.2414,
+      "distinct": 6,
+      "unique_values": 0,
+      "top_share": 0.342
+    },
+    {
+      "key": "vendor",
+      "label": "Vendor / engine",
+      "group": "Browser",
+      "entropy": 1.0291,
+      "normalized_entropy": 0.1148,
+      "distinct": 4,
+      "unique_values": 0,
+      "top_share": 0.788
+    },
+    {
+      "key": "languages",
+      "label": "Languages",
+      "group": "Locale",
+      "entropy": 3.1999,
+      "normalized_entropy": 0.3569,
+      "distinct": 14,
+      "unique_values": 0,
+      "top_share": 0.248
+    },
+    {
+      "key": "timezone",
+      "label": "Time zone",
+      "group": "Locale",
+      "entropy": 0.6859,
+      "normalized_entropy": 0.0765,
+      "distinct": 10,
+      "unique_values": 0,
+      "top_share": 0.914
+    },
+    {
+      "key": "screen",
+      "label": "Screen resolution",
+      "group": "Display",
+      "entropy": 4.8033,
+      "normalized_entropy": 0.5357,
+      "distinct": 68,
+      "unique_values": 17,
+      "top_share": 0.17
+    },
+    {
+      "key": "screenFrame",
+      "label": "Screen frame (taskbar)",
+      "group": "Display",
+      "entropy": 1.6414,
+      "normalized_entropy": 0.1831,
+      "distinct": 7,
+      "unique_values": 0,
+      "top_share": 0.6
+    },
+    {
+      "key": "pixelRatio",
+      "label": "Pixel ratio",
+      "group": "Display",
+      "entropy": 3.0709,
+      "normalized_entropy": 0.3425,
+      "distinct": 15,
+      "unique_values": 1,
+      "top_share": 0.204
+    },
+    {
+      "key": "colorDepth",
+      "label": "Color depth",
+      "group": "Display",
+      "entropy": 0.2043,
+      "normalized_entropy": 0.0228,
+      "distinct": 2,
+      "unique_values": 0,
+      "top_share": 0.968
+    },
+    {
+      "key": "mediaPrefs",
+      "label": "Display preferences",
+      "group": "Display",
+      "entropy": 1.9479,
+      "normalized_entropy": 0.2173,
+      "distinct": 8,
+      "unique_values": 2,
+      "top_share": 0.424
+    },
+    {
+      "key": "hardwareConcurrency",
+      "label": "CPU cores",
+      "group": "Hardware",
+      "entropy": 1.727,
+      "normalized_entropy": 0.1926,
+      "distinct": 6,
+      "unique_values": 0,
+      "top_share": 0.602
+    },
+    {
+      "key": "deviceMemory",
+      "label": "Device memory (GB)",
+      "group": "Hardware",
+      "entropy": 1.3069,
+      "normalized_entropy": 0.1458,
+      "distinct": 3,
+      "unique_values": 0,
+      "top_share": 0.634
+    },
+    {
+      "key": "touch",
+      "label": "Touch support",
+      "group": "Hardware",
+      "entropy": 0.9744,
+      "normalized_entropy": 0.1087,
+      "distinct": 2,
+      "unique_values": 0,
+      "top_share": 0.594
+    },
+    {
+      "key": "webgl",
+      "label": "WebGL GPU",
+      "group": "Hardware",
+      "entropy": 4.2438,
+      "normalized_entropy": 0.4733,
+      "distinct": 30,
+      "unique_values": 1,
+      "top_share": 0.14
+    },
+    {
+      "key": "misc",
+      "label": "CPU arch / PDF viewer",
+      "group": "Hardware",
+      "entropy": 1.762,
+      "normalized_entropy": 0.1965,
+      "distinct": 5,
+      "unique_values": 0,
+      "top_share": 0.44
+    },
+    {
+      "key": "canvas",
+      "label": "Canvas rendering",
+      "group": "Rendering",
+      "entropy": 5.4722,
+      "normalized_entropy": 0.6103,
+      "distinct": 105,
+      "unique_values": 58,
+      "top_share": 0.08
+    },
+    {
+      "key": "audio",
+      "label": "Audio signal",
+      "group": "Rendering",
+      "entropy": 1.6861,
+      "normalized_entropy": 0.1881,
+      "distinct": 6,
+      "unique_values": 0,
+      "top_share": 0.618
+    },
+    {
+      "key": "fontPreferences",
+      "label": "Text metrics",
+      "group": "Rendering",
+      "entropy": 5.6446,
+      "normalized_entropy": 0.6296,
+      "distinct": 112,
+      "unique_values": 60,
+      "top_share": 0.106
+    },
+    {
+      "key": "math",
+      "label": "Math precision",
+      "group": "Rendering",
+      "entropy": 1.8403,
+      "normalized_entropy": 0.2053,
+      "distinct": 6,
+      "unique_values": 0,
+      "top_share": 0.46
+    },
+    {
+      "key": "fonts",
+      "label": "Installed fonts",
+      "group": "Software",
+      "entropy": 3.3912,
+      "normalized_entropy": 0.3782,
+      "distinct": 60,
+      "unique_values": 37,
+      "top_share": 0.43
+    },
+    {
+      "key": "plugins",
+      "label": "Plugins",
+      "group": "Software",
+      "entropy": 0.9999,
+      "normalized_entropy": 0.1115,
+      "distinct": 2,
+      "unique_values": 0,
+      "top_share": 0.506
+    },
+    {
+      "key": "storage",
+      "label": "Storage & cookies",
+      "group": "Software",
+      "entropy": 0.3195,
+      "normalized_entropy": 0.0356,
+      "distinct": 2,
+      "unique_values": 0,
+      "top_share": 0.942
+    }
+  ],
+  "profiles": [
+    {
+      "profile": "none",
+      "label": "No defense",
+      "naive": {
+        "n": 500,
+        "distinct": 464,
+        "unique": 449,
+        "uniqueness": 0.898,
+        "entropy": 8.7081,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 0.9713,
+        "mean_anonymity_set": 1.988,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 449,
+            "share": 0.898
+          },
+          {
+            "bucket": "2-5",
+            "count": 29,
+            "share": 0.058
+          },
+          {
+            "bucket": "6-50",
+            "count": 22,
+            "share": 0.044
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive": {
+        "n": 500,
+        "distinct": 464,
+        "unique": 449,
+        "uniqueness": 0.898,
+        "entropy": 8.7081,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 0.9713,
+        "mean_anonymity_set": 1.988,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 449,
+            "share": 0.898
+          },
+          {
+            "bucket": "2-5",
+            "count": 29,
+            "share": 0.058
+          },
+          {
+            "bucket": "6-50",
+            "count": 22,
+            "share": 0.044
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive_keys": [
+        "userAgent",
+        "platform",
+        "vendor",
+        "languages",
+        "timezone",
+        "screen",
+        "screenFrame",
+        "pixelRatio",
+        "colorDepth",
+        "mediaPrefs",
+        "hardwareConcurrency",
+        "deviceMemory",
+        "touch",
+        "webgl",
+        "misc",
+        "canvas",
+        "audio",
+        "fontPreferences",
+        "math",
+        "fonts",
+        "plugins",
+        "storage"
+      ],
+      "linkability_naive": 0.898,
+      "linkability_adaptive": 0.898,
+      "attributes_altered_per_visit": 0.0,
+      "attributes": [
+        {
+          "key": "userAgent",
+          "label": "User agent",
+          "group": "Browser",
+          "entropy": 4.6022,
+          "normalized_entropy": 0.5133,
+          "distinct": 69,
+          "unique_values": 26,
+          "top_share": 0.188
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "group": "Browser",
+          "entropy": 2.1647,
+          "normalized_entropy": 0.2414,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.342
+        },
+        {
+          "key": "vendor",
+          "label": "Vendor / engine",
+          "group": "Browser",
+          "entropy": 1.0291,
+          "normalized_entropy": 0.1148,
+          "distinct": 4,
+          "unique_values": 0,
+          "top_share": 0.788
+        },
+        {
+          "key": "languages",
+          "label": "Languages",
+          "group": "Locale",
+          "entropy": 3.1999,
+          "normalized_entropy": 0.3569,
+          "distinct": 14,
+          "unique_values": 0,
+          "top_share": 0.248
+        },
+        {
+          "key": "timezone",
+          "label": "Time zone",
+          "group": "Locale",
+          "entropy": 0.6859,
+          "normalized_entropy": 0.0765,
+          "distinct": 10,
+          "unique_values": 0,
+          "top_share": 0.914
+        },
+        {
+          "key": "screen",
+          "label": "Screen resolution",
+          "group": "Display",
+          "entropy": 4.8033,
+          "normalized_entropy": 0.5357,
+          "distinct": 68,
+          "unique_values": 17,
+          "top_share": 0.17
+        },
+        {
+          "key": "screenFrame",
+          "label": "Screen frame (taskbar)",
+          "group": "Display",
+          "entropy": 1.6414,
+          "normalized_entropy": 0.1831,
+          "distinct": 7,
+          "unique_values": 0,
+          "top_share": 0.6
+        },
+        {
+          "key": "pixelRatio",
+          "label": "Pixel ratio",
+          "group": "Display",
+          "entropy": 3.0709,
+          "normalized_entropy": 0.3425,
+          "distinct": 15,
+          "unique_values": 1,
+          "top_share": 0.204
+        },
+        {
+          "key": "colorDepth",
+          "label": "Color depth",
+          "group": "Display",
+          "entropy": 0.2043,
+          "normalized_entropy": 0.0228,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.968
+        },
+        {
+          "key": "mediaPrefs",
+          "label": "Display preferences",
+          "group": "Display",
+          "entropy": 1.9479,
+          "normalized_entropy": 0.2173,
+          "distinct": 8,
+          "unique_values": 2,
+          "top_share": 0.424
+        },
+        {
+          "key": "hardwareConcurrency",
+          "label": "CPU cores",
+          "group": "Hardware",
+          "entropy": 1.727,
+          "normalized_entropy": 0.1926,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.602
+        },
+        {
+          "key": "deviceMemory",
+          "label": "Device memory (GB)",
+          "group": "Hardware",
+          "entropy": 1.3069,
+          "normalized_entropy": 0.1458,
+          "distinct": 3,
+          "unique_values": 0,
+          "top_share": 0.634
+        },
+        {
+          "key": "touch",
+          "label": "Touch support",
+          "group": "Hardware",
+          "entropy": 0.9744,
+          "normalized_entropy": 0.1087,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.594
+        },
+        {
+          "key": "webgl",
+          "label": "WebGL GPU",
+          "group": "Hardware",
+          "entropy": 4.2438,
+          "normalized_entropy": 0.4733,
+          "distinct": 30,
+          "unique_values": 1,
+          "top_share": 0.14
+        },
+        {
+          "key": "misc",
+          "label": "CPU arch / PDF viewer",
+          "group": "Hardware",
+          "entropy": 1.762,
+          "normalized_entropy": 0.1965,
+          "distinct": 5,
+          "unique_values": 0,
+          "top_share": 0.44
+        },
+        {
+          "key": "canvas",
+          "label": "Canvas rendering",
+          "group": "Rendering",
+          "entropy": 5.4722,
+          "normalized_entropy": 0.6103,
+          "distinct": 105,
+          "unique_values": 58,
+          "top_share": 0.08
+        },
+        {
+          "key": "audio",
+          "label": "Audio signal",
+          "group": "Rendering",
+          "entropy": 1.6861,
+          "normalized_entropy": 0.1881,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.618
+        },
+        {
+          "key": "fontPreferences",
+          "label": "Text metrics",
+          "group": "Rendering",
+          "entropy": 5.6446,
+          "normalized_entropy": 0.6296,
+          "distinct": 112,
+          "unique_values": 60,
+          "top_share": 0.106
+        },
+        {
+          "key": "math",
+          "label": "Math precision",
+          "group": "Rendering",
+          "entropy": 1.8403,
+          "normalized_entropy": 0.2053,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.46
+        },
+        {
+          "key": "fonts",
+          "label": "Installed fonts",
+          "group": "Software",
+          "entropy": 3.3912,
+          "normalized_entropy": 0.3782,
+          "distinct": 60,
+          "unique_values": 37,
+          "top_share": 0.43
+        },
+        {
+          "key": "plugins",
+          "label": "Plugins",
+          "group": "Software",
+          "entropy": 0.9999,
+          "normalized_entropy": 0.1115,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.506
+        },
+        {
+          "key": "storage",
+          "label": "Storage & cookies",
+          "group": "Software",
+          "entropy": 0.3195,
+          "normalized_entropy": 0.0356,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.942
+        }
+      ]
+    },
+    {
+      "profile": "noise",
+      "label": "Noise only",
+      "naive": {
+        "n": 500,
+        "distinct": 500,
+        "unique": 500,
+        "uniqueness": 1.0,
+        "entropy": 8.9658,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 1.0,
+        "mean_anonymity_set": 1.0,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 500,
+            "share": 1.0
+          },
+          {
+            "bucket": "2-5",
+            "count": 0,
+            "share": 0.0
+          },
+          {
+            "bucket": "6-50",
+            "count": 0,
+            "share": 0.0
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive": {
+        "n": 500,
+        "distinct": 457,
+        "unique": 435,
+        "uniqueness": 0.87,
+        "entropy": 8.6801,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 0.9681,
+        "mean_anonymity_set": 2.016,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 435,
+            "share": 0.87
+          },
+          {
+            "bucket": "2-5",
+            "count": 43,
+            "share": 0.086
+          },
+          {
+            "bucket": "6-50",
+            "count": 22,
+            "share": 0.044
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive_keys": [
+        "userAgent",
+        "platform",
+        "vendor",
+        "languages",
+        "timezone",
+        "screen",
+        "screenFrame",
+        "pixelRatio",
+        "colorDepth",
+        "mediaPrefs",
+        "hardwareConcurrency",
+        "deviceMemory",
+        "touch",
+        "webgl",
+        "misc",
+        "math",
+        "fonts",
+        "plugins",
+        "storage"
+      ],
+      "linkability_naive": 0.0,
+      "linkability_adaptive": 0.87,
+      "attributes_altered_per_visit": 3.0,
+      "attributes": [
+        {
+          "key": "userAgent",
+          "label": "User agent",
+          "group": "Browser",
+          "entropy": 4.6022,
+          "normalized_entropy": 0.5133,
+          "distinct": 69,
+          "unique_values": 26,
+          "top_share": 0.188
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "group": "Browser",
+          "entropy": 2.1647,
+          "normalized_entropy": 0.2414,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.342
+        },
+        {
+          "key": "vendor",
+          "label": "Vendor / engine",
+          "group": "Browser",
+          "entropy": 1.0291,
+          "normalized_entropy": 0.1148,
+          "distinct": 4,
+          "unique_values": 0,
+          "top_share": 0.788
+        },
+        {
+          "key": "languages",
+          "label": "Languages",
+          "group": "Locale",
+          "entropy": 3.1999,
+          "normalized_entropy": 0.3569,
+          "distinct": 14,
+          "unique_values": 0,
+          "top_share": 0.248
+        },
+        {
+          "key": "timezone",
+          "label": "Time zone",
+          "group": "Locale",
+          "entropy": 0.6859,
+          "normalized_entropy": 0.0765,
+          "distinct": 10,
+          "unique_values": 0,
+          "top_share": 0.914
+        },
+        {
+          "key": "screen",
+          "label": "Screen resolution",
+          "group": "Display",
+          "entropy": 4.8033,
+          "normalized_entropy": 0.5357,
+          "distinct": 68,
+          "unique_values": 17,
+          "top_share": 0.17
+        },
+        {
+          "key": "screenFrame",
+          "label": "Screen frame (taskbar)",
+          "group": "Display",
+          "entropy": 1.6414,
+          "normalized_entropy": 0.1831,
+          "distinct": 7,
+          "unique_values": 0,
+          "top_share": 0.6
+        },
+        {
+          "key": "pixelRatio",
+          "label": "Pixel ratio",
+          "group": "Display",
+          "entropy": 3.0709,
+          "normalized_entropy": 0.3425,
+          "distinct": 15,
+          "unique_values": 1,
+          "top_share": 0.204
+        },
+        {
+          "key": "colorDepth",
+          "label": "Color depth",
+          "group": "Display",
+          "entropy": 0.2043,
+          "normalized_entropy": 0.0228,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.968
+        },
+        {
+          "key": "mediaPrefs",
+          "label": "Display preferences",
+          "group": "Display",
+          "entropy": 1.9479,
+          "normalized_entropy": 0.2173,
+          "distinct": 8,
+          "unique_values": 2,
+          "top_share": 0.424
+        },
+        {
+          "key": "hardwareConcurrency",
+          "label": "CPU cores",
+          "group": "Hardware",
+          "entropy": 1.727,
+          "normalized_entropy": 0.1926,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.602
+        },
+        {
+          "key": "deviceMemory",
+          "label": "Device memory (GB)",
+          "group": "Hardware",
+          "entropy": 1.3069,
+          "normalized_entropy": 0.1458,
+          "distinct": 3,
+          "unique_values": 0,
+          "top_share": 0.634
+        },
+        {
+          "key": "touch",
+          "label": "Touch support",
+          "group": "Hardware",
+          "entropy": 0.9744,
+          "normalized_entropy": 0.1087,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.594
+        },
+        {
+          "key": "webgl",
+          "label": "WebGL GPU",
+          "group": "Hardware",
+          "entropy": 4.2438,
+          "normalized_entropy": 0.4733,
+          "distinct": 30,
+          "unique_values": 1,
+          "top_share": 0.14
+        },
+        {
+          "key": "misc",
+          "label": "CPU arch / PDF viewer",
+          "group": "Hardware",
+          "entropy": 1.762,
+          "normalized_entropy": 0.1965,
+          "distinct": 5,
+          "unique_values": 0,
+          "top_share": 0.44
+        },
+        {
+          "key": "math",
+          "label": "Math precision",
+          "group": "Rendering",
+          "entropy": 1.8403,
+          "normalized_entropy": 0.2053,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.46
+        },
+        {
+          "key": "fonts",
+          "label": "Installed fonts",
+          "group": "Software",
+          "entropy": 3.3912,
+          "normalized_entropy": 0.3782,
+          "distinct": 60,
+          "unique_values": 37,
+          "top_share": 0.43
+        },
+        {
+          "key": "plugins",
+          "label": "Plugins",
+          "group": "Software",
+          "entropy": 0.9999,
+          "normalized_entropy": 0.1115,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.506
+        },
+        {
+          "key": "storage",
+          "label": "Storage & cookies",
+          "group": "Software",
+          "entropy": 0.3195,
+          "normalized_entropy": 0.0356,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.942
+        }
+      ]
+    },
+    {
+      "profile": "normalize",
+      "label": "Normalization",
+      "naive": {
+        "n": 500,
+        "distinct": 349,
+        "unique": 288,
+        "uniqueness": 0.576,
+        "entropy": 8.041,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 0.8969,
+        "mean_anonymity_set": 3.48,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 288,
+            "share": 0.576
+          },
+          {
+            "bucket": "2-5",
+            "count": 151,
+            "share": 0.302
+          },
+          {
+            "bucket": "6-50",
+            "count": 61,
+            "share": 0.122
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive": {
+        "n": 500,
+        "distinct": 349,
+        "unique": 288,
+        "uniqueness": 0.576,
+        "entropy": 8.041,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 0.8969,
+        "mean_anonymity_set": 3.48,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 288,
+            "share": 0.576
+          },
+          {
+            "bucket": "2-5",
+            "count": 151,
+            "share": 0.302
+          },
+          {
+            "bucket": "6-50",
+            "count": 61,
+            "share": 0.122
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive_keys": [
+        "userAgent",
+        "platform",
+        "vendor",
+        "languages",
+        "timezone",
+        "screen",
+        "screenFrame",
+        "pixelRatio",
+        "colorDepth",
+        "mediaPrefs",
+        "hardwareConcurrency",
+        "deviceMemory",
+        "touch",
+        "webgl",
+        "misc",
+        "canvas",
+        "audio",
+        "fontPreferences",
+        "math",
+        "fonts",
+        "plugins",
+        "storage"
+      ],
+      "linkability_naive": 0.576,
+      "linkability_adaptive": 0.576,
+      "attributes_altered_per_visit": 10.2,
+      "attributes": [
+        {
+          "key": "userAgent",
+          "label": "User agent",
+          "group": "Browser",
+          "entropy": 4.4123,
+          "normalized_entropy": 0.4921,
+          "distinct": 59,
+          "unique_values": 20,
+          "top_share": 0.188
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "group": "Browser",
+          "entropy": 2.1647,
+          "normalized_entropy": 0.2414,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.342
+        },
+        {
+          "key": "vendor",
+          "label": "Vendor / engine",
+          "group": "Browser",
+          "entropy": 1.0291,
+          "normalized_entropy": 0.1148,
+          "distinct": 4,
+          "unique_values": 0,
+          "top_share": 0.788
+        },
+        {
+          "key": "languages",
+          "label": "Languages",
+          "group": "Locale",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "timezone",
+          "label": "Time zone",
+          "group": "Locale",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "screen",
+          "label": "Screen resolution",
+          "group": "Display",
+          "entropy": 2.8786,
+          "normalized_entropy": 0.3211,
+          "distinct": 20,
+          "unique_values": 2,
+          "top_share": 0.42
+        },
+        {
+          "key": "screenFrame",
+          "label": "Screen frame (taskbar)",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "pixelRatio",
+          "label": "Pixel ratio",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "colorDepth",
+          "label": "Color depth",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "mediaPrefs",
+          "label": "Display preferences",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "hardwareConcurrency",
+          "label": "CPU cores",
+          "group": "Hardware",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "deviceMemory",
+          "label": "Device memory (GB)",
+          "group": "Hardware",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "touch",
+          "label": "Touch support",
+          "group": "Hardware",
+          "entropy": 0.9744,
+          "normalized_entropy": 0.1087,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.594
+        },
+        {
+          "key": "webgl",
+          "label": "WebGL GPU",
+          "group": "Hardware",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "misc",
+          "label": "CPU arch / PDF viewer",
+          "group": "Hardware",
+          "entropy": 1.762,
+          "normalized_entropy": 0.1965,
+          "distinct": 5,
+          "unique_values": 0,
+          "top_share": 0.44
+        },
+        {
+          "key": "canvas",
+          "label": "Canvas rendering",
+          "group": "Rendering",
+          "entropy": 5.4722,
+          "normalized_entropy": 0.6103,
+          "distinct": 105,
+          "unique_values": 58,
+          "top_share": 0.08
+        },
+        {
+          "key": "audio",
+          "label": "Audio signal",
+          "group": "Rendering",
+          "entropy": 1.6861,
+          "normalized_entropy": 0.1881,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.618
+        },
+        {
+          "key": "fontPreferences",
+          "label": "Text metrics",
+          "group": "Rendering",
+          "entropy": 5.6446,
+          "normalized_entropy": 0.6296,
+          "distinct": 112,
+          "unique_values": 60,
+          "top_share": 0.106
+        },
+        {
+          "key": "math",
+          "label": "Math precision",
+          "group": "Rendering",
+          "entropy": 1.8403,
+          "normalized_entropy": 0.2053,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.46
+        },
+        {
+          "key": "fonts",
+          "label": "Installed fonts",
+          "group": "Software",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "plugins",
+          "label": "Plugins",
+          "group": "Software",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "storage",
+          "label": "Storage & cookies",
+          "group": "Software",
+          "entropy": 0.3195,
+          "normalized_entropy": 0.0356,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.942
+        }
+      ]
+    },
+    {
+      "profile": "normalize_noise",
+      "label": "Normalization + noise",
+      "naive": {
+        "n": 500,
+        "distinct": 500,
+        "unique": 500,
+        "uniqueness": 1.0,
+        "entropy": 8.9658,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 1.0,
+        "mean_anonymity_set": 1.0,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 500,
+            "share": 1.0
+          },
+          {
+            "bucket": "2-5",
+            "count": 0,
+            "share": 0.0
+          },
+          {
+            "bucket": "6-50",
+            "count": 0,
+            "share": 0.0
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive": {
+        "n": 500,
+        "distinct": 177,
+        "unique": 114,
+        "uniqueness": 0.228,
+        "entropy": 6.3191,
+        "max_entropy": 8.9658,
+        "normalized_entropy": 0.7048,
+        "mean_anonymity_set": 14.38,
+        "distribution": [
+          {
+            "bucket": "1 (unique)",
+            "count": 114,
+            "share": 0.228
+          },
+          {
+            "bucket": "2-5",
+            "count": 137,
+            "share": 0.274
+          },
+          {
+            "bucket": "6-50",
+            "count": 249,
+            "share": 0.498
+          },
+          {
+            "bucket": "> 50",
+            "count": 0,
+            "share": 0.0
+          }
+        ]
+      },
+      "adaptive_keys": [
+        "userAgent",
+        "platform",
+        "vendor",
+        "languages",
+        "timezone",
+        "screen",
+        "screenFrame",
+        "pixelRatio",
+        "colorDepth",
+        "mediaPrefs",
+        "hardwareConcurrency",
+        "deviceMemory",
+        "touch",
+        "webgl",
+        "misc",
+        "math",
+        "fonts",
+        "plugins",
+        "storage"
+      ],
+      "linkability_naive": 0.0,
+      "linkability_adaptive": 0.228,
+      "attributes_altered_per_visit": 13.2,
+      "attributes": [
+        {
+          "key": "userAgent",
+          "label": "User agent",
+          "group": "Browser",
+          "entropy": 4.4123,
+          "normalized_entropy": 0.4921,
+          "distinct": 59,
+          "unique_values": 20,
+          "top_share": 0.188
+        },
+        {
+          "key": "platform",
+          "label": "Platform",
+          "group": "Browser",
+          "entropy": 2.1647,
+          "normalized_entropy": 0.2414,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.342
+        },
+        {
+          "key": "vendor",
+          "label": "Vendor / engine",
+          "group": "Browser",
+          "entropy": 1.0291,
+          "normalized_entropy": 0.1148,
+          "distinct": 4,
+          "unique_values": 0,
+          "top_share": 0.788
+        },
+        {
+          "key": "languages",
+          "label": "Languages",
+          "group": "Locale",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "timezone",
+          "label": "Time zone",
+          "group": "Locale",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "screen",
+          "label": "Screen resolution",
+          "group": "Display",
+          "entropy": 2.8786,
+          "normalized_entropy": 0.3211,
+          "distinct": 20,
+          "unique_values": 2,
+          "top_share": 0.42
+        },
+        {
+          "key": "screenFrame",
+          "label": "Screen frame (taskbar)",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "pixelRatio",
+          "label": "Pixel ratio",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "colorDepth",
+          "label": "Color depth",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "mediaPrefs",
+          "label": "Display preferences",
+          "group": "Display",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "hardwareConcurrency",
+          "label": "CPU cores",
+          "group": "Hardware",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "deviceMemory",
+          "label": "Device memory (GB)",
+          "group": "Hardware",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "touch",
+          "label": "Touch support",
+          "group": "Hardware",
+          "entropy": 0.9744,
+          "normalized_entropy": 0.1087,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.594
+        },
+        {
+          "key": "webgl",
+          "label": "WebGL GPU",
+          "group": "Hardware",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "misc",
+          "label": "CPU arch / PDF viewer",
+          "group": "Hardware",
+          "entropy": 1.762,
+          "normalized_entropy": 0.1965,
+          "distinct": 5,
+          "unique_values": 0,
+          "top_share": 0.44
+        },
+        {
+          "key": "math",
+          "label": "Math precision",
+          "group": "Rendering",
+          "entropy": 1.8403,
+          "normalized_entropy": 0.2053,
+          "distinct": 6,
+          "unique_values": 0,
+          "top_share": 0.46
+        },
+        {
+          "key": "fonts",
+          "label": "Installed fonts",
+          "group": "Software",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "plugins",
+          "label": "Plugins",
+          "group": "Software",
+          "entropy": 0.0,
+          "normalized_entropy": 0.0,
+          "distinct": 1,
+          "unique_values": 0,
+          "top_share": 1.0
+        },
+        {
+          "key": "storage",
+          "label": "Storage & cookies",
+          "group": "Software",
+          "entropy": 0.3195,
+          "normalized_entropy": 0.0356,
+          "distinct": 2,
+          "unique_values": 0,
+          "top_share": 0.942
+        }
+      ]
+    }
+  ],
+  "joint": {
+    "n": 500,
+    "distinct": 464,
+    "unique": 449,
+    "uniqueness": 0.898,
+    "entropy": 8.7081,
+    "max_entropy": 8.9658,
+    "normalized_entropy": 0.9713,
+    "mean_anonymity_set": 1.988,
+    "distribution": [
+      {
+        "bucket": "1 (unique)",
+        "count": 449,
+        "share": 0.898
+      },
+      {
+        "bucket": "2-5",
+        "count": 29,
+        "share": 0.058
+      },
+      {
+        "bucket": "6-50",
+        "count": 22,
+        "share": 0.044
+      },
+      {
+        "bucket": "> 50",
+        "count": 0,
+        "share": 0.0
+      }
+    ]
+  },
+  "sum_of_attribute_entropies": 52.718
+}
