@@ -244,8 +244,10 @@
     you.innerHTML = '';
     var cls = p.matches === 0 ? 'bad' : p.matches < 5 ? 'warn' : 'good';
     var line = el('div', 'verdict ' + cls,
-      p.matches === 0 ? '⚠ If everyone used this defense, you would still be unique' :
-        '✓ If everyone used this defense, you would blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : ''));
+      state.profile === 'none'
+        ? (p.matches === 0 ? '⚠ Without a defense you are unique' : '✓ Without a defense you blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : ''))
+        : (p.matches === 0 ? '⚠ If everyone used this defense, you would still be unique' :
+          '✓ If everyone used this defense, you would blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : '')));
     you.append(line);
     if (state.profile !== 'none') {
       var changed = state.spec.attributes.filter(function (a) { return p.seen[a.key] !== state.attrs[a.key]; });
