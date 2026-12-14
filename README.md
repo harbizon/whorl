@@ -10,7 +10,7 @@ FingerprintLab is a Data Privacy course project. It reads 22 attributes of a vis
 
 ## Quick start (2 minutes)
 
-Requirements: **Python 3.9 or newer**. Nothing else to install: the backend uses only the Python standard library and the frontend has no build step.
+Requirements: **Python 3.10 or newer**. Nothing else to install: the backend uses only the Python standard library and the frontend has no build step.
 
 ```bash
 git clone https://github.com/harbizon/fingerprintlab.git
@@ -131,7 +131,7 @@ results/               generated results for the report
 
 ## بالعربي: التشغيل بسرعة
 
-1. نزّل Python 3.9 أو أحدث من python.org (على ويندوز فعّل خيار *Add Python to PATH*).
+1. نزّل Python 3.10 أو أحدث من python.org (على ويندوز فعّل خيار *Add Python to PATH*).
 2. نزّل المشروع وافتح المجلد بالطرفية واكتب: `python run.py`
 3. يفتح المتصفح على `http://localhost:8000`، اضغط **Scan my browser**.
 4. لمخرجات التقرير (جداول ورسوم): `python -m fplab report`، وتطلع بمجلد `results/`.
