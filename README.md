@@ -13,8 +13,8 @@ Whorl is a browser fingerprint privacy lab, built as a Data Privacy course proje
 Requirements: **Python 3.10 or newer**. Nothing else to install: the backend uses only the Python standard library and the frontend has no build step.
 
 ```bash
-git clone https://github.com/harbizon/fingerprintlab.git
-cd fingerprintlab
+git clone https://github.com/harbizon/whorl.git
+cd whorl
 python run.py            # on some systems: python3 run.py
 ```
 

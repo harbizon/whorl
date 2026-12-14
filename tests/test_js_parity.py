@@ -19,7 +19,7 @@ NODE = shutil.which("node")
 class JsParityTests(unittest.TestCase):
     def test_parity(self):
         records = synthetic.generate(80, seed=11)
-        strings = ["", "abc", "سلام بغداد", "x" * 1000, "emoji 👋 test", "line1\nline2"]
+        strings = ["", "abc", "سلام بغداد", "x" * 1000, "emoji \U0001F44B test", "line1\nline2"]
         vectors = {"strings": strings, "user_agents": list(UA), "records": records}
         with tempfile.NamedTemporaryFile("w", suffix=".json", delete=False, encoding="utf-8") as fh:
             json.dump(vectors, fh, ensure_ascii=False)
