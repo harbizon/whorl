@@ -36,7 +36,7 @@ python -m whorl report --source all            # write results/ (tables, CSV, SV
 python -m whorl report --source real           # results from real (consenting) participants only
 python -m whorl clear --source real            # delete all real contributions (e.g. at course end)
 python -m whorl export-static                  # rebuild web/data/demo.js for the serverless demo
-python -m unittest -v                          # run the 27 automated tests
+python -m unittest -v                          # run the 32 automated tests
 ```
 
 ### Serverless demo
@@ -83,6 +83,18 @@ Full tables: [`results/results.md`](results/results.md). With other seeds the nu
 
 ---
 
+## Protect yourself
+
+A website cannot delete or change a browser fingerprint: the browser produces it again on every visit. After a scan, Whorl helps the visitor make it less rare and check the effect:
+
+- **What identifies you most**: your five rarest values, each with one short action.
+- **Settings for your browser**: the setting that changes many values at once (Firefox Strict and `privacy.resistFingerprinting`, Brave Shields, Edge Strict tracking prevention, Safari advanced fingerprinting protection), detected from the user agent.
+- **Preview**: your own values under the normalization + noise defense, with the new fingerprint ID and how many browsers you would share it with.
+- **Re-scan after changes**: compares a new scan with your first scan in the tab and lists what changed, including values that made you rarer. Only hashed values are kept, in `sessionStorage`, so they disappear when the tab is closed.
+- The page also points to **Delete my contribution** for anyone who shared their fingerprint.
+
+The logic is in [`web/js/protect.js`](web/js/protect.js) and is tested by `tests/test_protect.py`.
+
 ## Privacy by design
 
 * **Explicit consent.** Scanning happens in your browser and stores nothing. Data is stored only after you tick the consent box and press *Contribute*; the server rejects submissions without `consent: true` and the current privacy-notice version.
@@ -121,10 +133,11 @@ web/                   frontend (plain HTML/CSS/JS, no build)
   spec.json            the 22 attributes and defense rules (shared by Python and JS)
   js/collector.js      turns FingerprintJS components into the 22 attributes
   js/core.js           fingerprint ids, defenses, surprisal (mirror of the Python code)
+  js/protect.js        "Protect yourself": per-browser steps, riskiest attributes, scan comparison
   js/sha256.js         SHA-256 (works on plain-http LAN addresses too)
   js/app.js            dashboard
   vendor/              FingerprintJS v3.4.2 (MIT), telemetry removed
-tests/                 27 tests: metrics, defenses, synthetic data, API, JS/Python parity, demo data
+tests/                 32 tests: metrics, defenses, synthetic data, API, JS/Python parity, demo data
 results/               generated results for the report
 ```
 

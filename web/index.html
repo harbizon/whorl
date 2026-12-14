@@ -100,9 +100,35 @@
     </article>
   </section>
 
-  <section id="dataset" class="grid two" hidden>
+  <section id="protect" class="grid two" hidden>
     <article class="card" aria-labelledby="p4">
-      <h2 id="p4" class="card-title"><span class="step">4</span>The dataset</h2>
+      <h2 id="p4" class="card-title"><span class="step">4</span>Protect yourself</h2>
+      <p class="hint">A website cannot delete or change your fingerprint: your browser creates it again on every visit. What you can do is make it less rare. These steps are for <strong id="browser-name">your browser</strong>.</p>
+      <h3 class="sub">Settings that change many values at once</h3>
+      <ol class="steps" id="browser-steps"></ol>
+      <h3 class="sub">What identifies you most</h3>
+      <div id="risk-list" class="risks"></div>
+    </article>
+
+    <article class="card" aria-labelledby="p5">
+      <h2 id="p5" class="card-title"><span class="step">5</span>Check the effect</h2>
+      <h3 class="sub">Preview: with a protecting browser</h3>
+      <p class="hint">Applies the normalization + noise defense to your own values, the way Tor Browser or Firefox with resistFingerprinting would report them.</p>
+      <div class="compare" id="whatif"></div>
+      <h3 class="sub">After you change a setting</h3>
+      <p class="hint">Change a setting, reload this page if your browser asks, then scan again. Whorl compares the new scan with your first scan in this tab. Only hashed values are kept, in this tab only, and they are cleared when the tab closes.</p>
+      <div class="rescan-actions">
+        <button id="rescan-btn" class="primary dark" type="button">Re-scan after changes</button>
+        <button id="forget-btn" class="ghost" type="button">Forget earlier scan</button>
+      </div>
+      <div id="rescan-result" class="rescan"></div>
+      <p class="hint" id="delete-pointer"></p>
+    </article>
+  </section>
+
+  <section id="dataset" class="grid two" hidden>
+    <article class="card" aria-labelledby="p6">
+      <h2 id="p6" class="card-title"><span class="step">6</span>The dataset</h2>
       <div class="stats" id="dataset-stats"></div>
       <h3 class="sub">Anonymity sets per defense</h3>
       <div class="legend" id="sets-legend"></div>
@@ -113,8 +139,8 @@
       </details>
     </article>
 
-    <article class="card" aria-labelledby="p5">
-      <h2 id="p5" class="card-title"><span class="step">5</span>Contribute to the class dataset</h2>
+    <article class="card" aria-labelledby="p7" id="contribute">
+      <h2 id="p7" class="card-title"><span class="step">7</span>Contribute to the class dataset</h2>
       <div id="contribute-box">
         <label class="consent"><input type="checkbox" id="consent-box">
           <span>I have read the privacy notice and agree to store this browser's 22 fingerprint attributes (no name, IP address or cookies) for the course project.</span></label>
@@ -143,6 +169,7 @@
 <script src="vendor/fingerprintjs-3.4.2.js"></script>
 <script src="js/sha256.js"></script>
 <script src="js/core.js"></script>
+<script src="js/protect.js"></script>
 <script src="js/collector.js"></script>
 <script src="js/app.js"></script>
 </body>

@@ -2,10 +2,11 @@
 (function () {
   'use strict';
   var Core = window.WhorlCore;
+  var Protect = window.WhorlProtect;
   var state = {
     spec: null, source: 'all', staticMode: false, staticBundle: null,
     summary: null, tables: null, attrs: null, details: null,
-    profile: 'none'
+    profile: 'none', compare: null
   };
   var PROFILE_HELP = {
     none: 'The browser reports its real values. This is what most browsers do today.',
@@ -101,6 +102,16 @@
     });
     $('synthetic-note').textContent = state.source === 'real' ? '' :
       'Comparisons include SYNTHETIC fingerprints (seeded generator, clearly labelled) so results exist before real participants contribute.';
+  }
+
+  // The first scan in this tab, kept for "Re-scan after changes". Hashed
+  // values only, in sessionStorage, so it is gone when the tab is closed.
+  var BASE_KEY = 'whorl:first-scan';
+  function baseline() {
+    try { return JSON.parse(sessionStorage.getItem(BASE_KEY) || 'null'); } catch (e) { return null; }
+  }
+  function setBaseline(snap) {
+    try { if (snap) sessionStorage.setItem(BASE_KEY, JSON.stringify(snap)); else sessionStorage.removeItem(BASE_KEY); } catch (e) { /* storage blocked */ }
   }
 
   // Your position
@@ -255,6 +266,83 @@
     }
   }
 
+  function renderProtect() {
+    var browser = Protect.detectBrowser(navigator.userAgent, !!navigator.brave);
+    $('browser-name').textContent = Protect.BROWSERS[browser];
+    var steps = $('browser-steps');
+    steps.innerHTML = '';
+    Protect.BROWSER_STEPS[browser].forEach(function (t) { steps.append(el('li', null, t)); });
+
+    var now = position('none');
+    var risks = Protect.riskList(state.spec, now.bits, 5, 1);
+    var box = $('risk-list');
+    box.innerHTML = '';
+    if (!risks.length) box.append(el('p', 'hint', 'None of your values is rare in this dataset. Nothing specific to change.'));
+    risks.forEach(function (r) {
+      var d = el('div', 'risk');
+      var head = el('div', 'risk-head');
+      head.append(el('span', null, r.label), el('span', 'risk-bits', r.bits.toFixed(1) + ' bits'));
+      d.append(head, el('p', null, r.advice));
+      box.append(d);
+    });
+
+    var after = position('normalize_noise');
+    var total = now.others + 1;
+    var w = $('whatif');
+    w.innerHTML = '';
+    [[now, 'Now', ''], [after, 'With protection', ' after']].forEach(function (x) {
+      var t = el('div', 'tile' + (x[2] && x[0].matches > 0 ? x[2] : ''));
+      t.append(el('div', 'tile-label', x[1]));
+      t.append(el('div', 'tile-num', x[0].matches === 0 ? 'unique' : (x[0].matches + 1) + ' in ' + total));
+      t.append(el('div', 'tile-label', x[0].matches === 0 ? 'no other browser looks like you'
+        : 'you share it with ' + x[0].matches + ' other browser' + (x[0].matches > 1 ? 's' : '')));
+      t.append(el('code', null, x[0].fid.slice(0, 16)));
+      w.append(t);
+    });
+
+    var res = $('rescan-result');
+    res.innerHTML = '';
+    var c = state.compare;
+    if (c) {
+      var cls = c.verdict === 'better' ? 'good' : c.verdict === 'worse' ? 'bad' : 'warn';
+      var text = {
+        same: 'No change since your first scan: the same fingerprint.',
+        better: 'Better: harder to single out than in your first scan.',
+        worse: 'Worse: easier to single out than in your first scan.',
+        changed: 'Your fingerprint changed, but you are as rare as before.'
+      }[c.verdict];
+      res.append(el('div', 'verdict ' + cls, text));
+      var line = 'Look-alikes in the dataset: ' + c.matchesBefore + ' before, ' + c.matchesAfter + ' now. Identifying information: ' +
+        fmtBits(c.bitsBefore) + ' bits before, ' + fmtBits(c.bitsAfter) + ' bits now.';
+      res.append(el('p', null, line));
+      if (c.changed.length) {
+        var ul = el('ul');
+        c.changed.forEach(function (a) {
+          var dir = a.bitsAfter < a.bitsBefore - 0.05 ? ' (more common now)' : a.bitsAfter > a.bitsBefore + 0.05 ? ' (rarer now)' : '';
+          ul.append(el('li', null, a.label + ': ' + fmtBits(a.bitsBefore) + ' bits before, ' + fmtBits(a.bitsAfter) + ' now' + dir));
+        });
+        res.append(el('p', null, c.changed.length + ' value' + (c.changed.length > 1 ? 's' : '') + ' changed:'), ul);
+      }
+      if (c.changed.some(function (x) { return x.bitsAfter > x.bitsBefore + 0.05; })) {
+        res.append(el('p', 'hint', 'Changing one value by hand can make you rarer. Protecting browsers change many values at once, the same way for all their users.'));
+      }
+      if (c.newFingerprint) res.append(el('p', 'hint', 'A changed fingerprint also means a tracker that knew your old one has lost track of you, until it learns the new one.'));
+    } else if (baseline()) {
+      res.append(el('p', 'hint', 'Your first scan in this tab is saved. Change a setting, then press "Re-scan after changes".'));
+    }
+    $('forget-btn').disabled = !baseline();
+
+    var ptr = $('delete-pointer');
+    ptr.innerHTML = '';
+    if (state.staticMode) {
+      ptr.textContent = 'This demo stores nothing about you, so there is nothing to delete.';
+    } else {
+      var a = el('a', null, 'Delete my contribution');
+      a.href = '#contribute';
+      ptr.append('Shared your fingerprint with the class dataset? You can remove it at any time with your deletion code: ', a, '.');
+    }
+  }
+
   function renderDataset() {
     var s = state.summary, j = s.joint;
     var stats = $('dataset-stats');
@@ -334,18 +422,27 @@
     if (!state.attrs) return;
     if (!state.summary.n) {
       $('results').hidden = true;
+      $('protect').hidden = true;
       $('dataset').hidden = true;
       showError('This dataset is empty: no one has contributed a real fingerprint yet. Choose "All" or "Synthetic", or contribute yours.');
       return;
     }
     showError('');
-    renderPanel1(); renderPanel2(); renderPanel3(); renderDataset();
+    renderPanel1(); renderPanel2(); renderPanel3(); renderProtect(); renderDataset();
     $('results').hidden = false;
+    $('protect').hidden = false;
     $('dataset').hidden = false;
   }
 
   // Actions
-  async function scan() {
+  function recordScan() {
+    var snap = Protect.snapshot(state.spec, Core.valueKey, state.attrs, position('none'));
+    var first = baseline();
+    if (first) state.compare = Protect.compare(state.spec, first, snap);
+    else { setBaseline(snap); state.compare = null; }
+  }
+
+  async function scan(target) {
     var btn = $('scan-btn');
     btn.disabled = true;
     btn.textContent = 'Scanning…';
@@ -354,9 +451,10 @@
       var r = await window.WhorlCollector.collect();
       state.attrs = r.attributes;
       state.details = r.details;
+      if (state.summary.n) recordScan();
       renderAll();
       btn.textContent = 'Scan again';
-      $('results').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      $(target || 'results').scrollIntoView({ behavior: 'smooth', block: target ? 'center' : 'start' });
     } catch (e) {
       showError('Scan failed: ' + e.message);
       btn.textContent = 'Scan my browser';
@@ -435,6 +533,13 @@
     $('consent-box').addEventListener('change', function () { $('contribute-btn').disabled = !this.checked || !state.attrs; });
     $('contribute-btn').addEventListener('click', contribute);
     $('delete-form').addEventListener('submit', deleteEntry);
+    $('rescan-btn').addEventListener('click', function () { scan('rescan-result'); });
+    $('forget-btn').addEventListener('click', function () {
+      setBaseline(null);
+      state.compare = null;
+      if (state.attrs) recordScan();
+      renderAll();
+    });
     document.querySelectorAll('.dataset-picker .seg').forEach(function (b) {
       b.addEventListener('click', async function () {
         if (state.staticMode) return;
