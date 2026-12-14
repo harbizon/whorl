@@ -73,13 +73,13 @@ def validate_submission(payload):
 
 def make_handler(store, cache):
     class Handler(BaseHTTPRequestHandler):
-        server_version = "FingerprintLab"
+        server_version = "Whorl"
         sys_version = ""
 
         def log_message(self, fmt, *args):  # never log client IP addresses
             pass
 
-        # ---- helpers -------------------------------------------------------------
+        # Helpers
         def _headers(self, status, ctype, length):
             self.send_response(status)
             self.send_header("Content-Type", ctype)
@@ -113,7 +113,7 @@ def make_handler(store, cache):
             except (ValueError, UnicodeDecodeError):
                 return None
 
-        # ---- routes --------------------------------------------------------------
+        # Routes
         def do_GET(self):
             url = urlparse(self.path)
             if url.path == "/api/health":

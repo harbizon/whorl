@@ -2,7 +2,7 @@ import math
 import unittest
 from collections import Counter
 
-from fplab import metrics
+from whorl import metrics
 
 
 class EntropyTests(unittest.TestCase):

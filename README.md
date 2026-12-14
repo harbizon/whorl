@@ -1,8 +1,8 @@
-# FingerprintLab
+<p><img src="web/img/logo.svg" alt="Whorl" height="56"></p>
 
 **How trackable is your browser without cookies, and how much do privacy defenses help?**
 
-FingerprintLab is a Data Privacy course project. It reads 22 attributes of a visitor's browser (screen, fonts, GPU, canvas and audio rendering, time zone…), measures how identifying each one is, and evaluates two anti-fingerprinting defenses (**normalization** and **noise**) with numbers: entropy in bits, uniqueness percentage, anonymity sets and re-identification rate, before vs after.
+Whorl is a browser fingerprint privacy lab, built as a Data Privacy course project. The name comes from the *whorl*, the spiral ridge pattern that makes a human fingerprint identifiable. It reads 22 attributes of a visitor's browser (screen, fonts, GPU, canvas and audio rendering, time zone…), measures how identifying each one is, and evaluates two anti-fingerprinting defenses (**normalization** and **noise**) with numbers: entropy in bits, uniqueness percentage, anonymity sets and re-identification rate, before vs after.
 
 ![Dashboard](docs/screenshots/dashboard.png)
 
@@ -25,13 +25,13 @@ On the first start the database is empty, so 500 **synthetic** fingerprints (see
 ### Other commands
 
 ```bash
-python -m fplab serve --port 8000              # start the server (no browser)
-python -m fplab serve --host 0.0.0.0           # let classmates on the same Wi-Fi join: http://<your-PC-IP>:8000
-python -m fplab seed --n 500 --seed 42 --replace   # (re)create the synthetic dataset
-python -m fplab report --source all            # write results/ (tables, CSV, SVG charts) for the report
-python -m fplab report --source real           # results from real (consenting) participants only
-python -m fplab clear --source real            # delete all real contributions (e.g. at course end)
-python -m fplab export-static                  # rebuild web/data/demo.js for the serverless demo
+python -m whorl serve --port 8000              # start the server (no browser)
+python -m whorl serve --host 0.0.0.0           # let classmates on the same Wi-Fi join: http://<your-PC-IP>:8000
+python -m whorl seed --n 500 --seed 42 --replace   # (re)create the synthetic dataset
+python -m whorl report --source all            # write results/ (tables, CSV, SVG charts) for the report
+python -m whorl report --source real           # results from real (consenting) participants only
+python -m whorl clear --source real            # delete all real contributions (e.g. at course end)
+python -m whorl export-static                  # rebuild web/data/demo.js for the serverless demo
 python -m unittest -v                          # run the 27 automated tests
 ```
 
@@ -57,7 +57,7 @@ Double-clicking `web/index.html`, or putting the `web/` folder on any static web
 
 ## Defenses evaluated
 
-Rules are data in [`web/spec.json`](web/spec.json), implemented identically in Python ([`fplab/defense.py`](fplab/defense.py)) and JavaScript ([`web/js/core.js`](web/js/core.js)); a test checks both give the same result.
+Rules are data in [`web/spec.json`](web/spec.json), implemented identically in Python ([`whorl/defense.py`](whorl/defense.py)) and JavaScript ([`web/js/core.js`](web/js/core.js)); a test checks both give the same result.
 
 | Profile | What changes | Real-world analogue |
 |---|---|---|
@@ -75,7 +75,7 @@ Rules are data in [`web/spec.json`](web/spec.json), implemented identically in P
 | Normalization | 57.6% | 8.04 bits | 57.6% |
 | Normalization + noise | **22.8%** | 6.32 bits | 22.8% |
 
-Full tables: [`results/results.md`](results/results.md). With other seeds the numbers move by a few points (seed 7: 88.4% → 17.0%; seed 123: 89.8% → 21.2%). With N = 2000 uniqueness falls to 76.8% → 8.2%: bigger crowds hide people better, the effect reported by Gómez-Boix et al. (2018). These numbers come from **synthetic** data and illustrate the method; re-run `python -m fplab report --source real` once classmates have contributed. For comparison, published studies found 83.6% (Eckersley 2010, N≈470k) and 89.4% (Laperdrix et al. 2016, N≈118k) of browsers unique.
+Full tables: [`results/results.md`](results/results.md). With other seeds the numbers move by a few points (seed 7: 88.4% → 17.0%; seed 123: 89.8% → 21.2%). With N = 2000 uniqueness falls to 76.8% → 8.2%: bigger crowds hide people better, the effect reported by Gómez-Boix et al. (2018). These numbers come from **synthetic** data and illustrate the method; re-run `python -m whorl report --source real` once classmates have contributed. For comparison, published studies found 83.6% (Eckersley 2010, N≈470k) and 89.4% (Laperdrix et al. 2016, N≈118k) of browsers unique.
 
 ---
 
@@ -98,20 +98,22 @@ Full tables: [`results/results.md`](results/results.md). With other seeds the nu
 
 ## Synthetic data disclosure
 
-`fplab/synthetic.py` generates plausible fingerprints from hidden device models (Android phones, iPhones, Windows laptops, Macs, Linux PCs, and a small cluster of identical university-lab PCs), with an Iraqi-university-like locale mix. Distributions are assumptions, not measurements. Synthetic rows are stored with `source = 'synthetic'`, and the dashboard and every chart say so.
+`whorl/synthetic.py` generates plausible fingerprints from hidden device models (Android phones, iPhones, Windows laptops, Macs, Linux PCs, and a small cluster of identical university-lab PCs), with an Iraqi-university-like locale mix. Distributions are assumptions, not measurements. Synthetic rows are stored with `source = 'synthetic'`, and the dashboard and every chart say so.
 
 ## Project structure
 
 ```
 run.py                 one-command start
-fplab/                 Python backend (standard library only)
+whorl/                 Python backend (standard library only)
   server.py            HTTP server + JSON API, no IP logging
-  storage.py           SQLite storage (data/fingerprintlab.sqlite3)
+  storage.py           SQLite storage (data/whorl.sqlite3)
   metrics.py           entropy, uniqueness, anonymity sets, linkability
   defense.py           normalization and noise defenses
   synthetic.py         seeded synthetic dataset
   report.py            Markdown/CSV/JSON/SVG results for the report
 web/                   frontend (plain HTML/CSS/JS, no build)
+  img/                 logo, mark and icon (SVG)
+  fonts/               Manrope typeface (SIL Open Font License)
   spec.json            the 22 attributes and defense rules (shared by Python and JS)
   js/collector.js      turns FingerprintJS components into the 22 attributes
   js/core.js           fingerprint ids, defenses, surprisal (mirror of the Python code)
@@ -124,8 +126,9 @@ results/               generated results for the report
 
 ## Credits and licence
 
-* Collection engine: the entropy sources of [FingerprintJS v3.4.2](https://github.com/fingerprintjs/fingerprintjs/tree/v3.4.2), © FingerprintJS, Inc., MIT licence (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). FingerprintLab adds everything else: attribute model, dataset, metrics, defenses, consent flow, server and interface.
-* FingerprintLab code: MIT licence, see [`LICENSE`](LICENSE).
+* Collection engine: the entropy sources of [FingerprintJS v3.4.2](https://github.com/fingerprintjs/fingerprintjs/tree/v3.4.2), © FingerprintJS, Inc., MIT licence (see [`THIRD_PARTY_NOTICES.md`](THIRD_PARTY_NOTICES.md)). Whorl adds everything else: attribute model, dataset, metrics, defenses, consent flow, server and interface.
+* Typeface: [Manrope](https://github.com/googlefonts/manrope), SIL Open Font License 1.1 ([`web/fonts/OFL-manrope.txt`](web/fonts/OFL-manrope.txt)).
+* Whorl code and logo: MIT licence, see [`LICENSE`](LICENSE).
 
 ## References
 
@@ -143,7 +146,7 @@ results/               generated results for the report
 1. نزّل Python 3.10 أو أحدث من python.org (على ويندوز فعّل خيار *Add Python to PATH*).
 2. نزّل المشروع وافتح المجلد بالطرفية واكتب: `python run.py`
 3. يفتح المتصفح على `http://localhost:8000`، اضغط **Scan my browser**.
-4. لمخرجات التقرير (جداول ورسوم): `python -m fplab report`، وتطلع بمجلد `results/`.
+4. لمخرجات التقرير (جداول ورسوم): `python -m whorl report`، وتطلع بمجلد `results/`.
 5. للاختبارات: `python -m unittest -v`.
 
 البيانات الاصطناعية (500 بصمة) مكتوب عليها *synthetic* بكل مكان، وبيانات الأشخاص الحقيقيين ما تنحفظ إلا بموافقتهم الصريحة.

@@ -1,4 +1,4 @@
-"""The browser (web/js/core.js, sha256.js) and the server (fplab/) must compute
+"""The browser (web/js/core.js, sha256.js) and the server (whorl/) must compute
 identical hashes, fingerprint ids and defenses, otherwise in-browser comparison
 with the dataset would be wrong. Runs the JS side with Node.js if installed."""
 import json
@@ -9,7 +9,7 @@ import tempfile
 import unittest
 from pathlib import Path
 
-from fplab import defense, spec, synthetic
+from whorl import defense, spec, synthetic
 from tests.test_defense_and_data import UA
 
 NODE = shutil.which("node")

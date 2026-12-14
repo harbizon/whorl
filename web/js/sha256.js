@@ -1,7 +1,7 @@
-/* FingerprintLab - small synchronous SHA-256 (FIPS 180-4) over UTF-8 text.
+/* Small synchronous SHA-256 (FIPS 180-4) over UTF-8 text.
  * Used instead of crypto.subtle so hashing also works on plain-http LAN
  * addresses, where crypto.subtle is unavailable. Verified against Python's
- * hashlib in tests/test_js.mjs. */
+ * hashlib in tests/test_js_parity.py. */
 (function (root) {
   'use strict';
   var K = [
@@ -63,5 +63,5 @@
   }
 
   if (typeof module !== 'undefined' && module.exports) module.exports = sha256;
-  else root.fplabSha256 = sha256;
+  else root.whorlSha256 = sha256;
 })(this);

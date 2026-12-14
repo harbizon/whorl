@@ -1,9 +1,9 @@
-/* FingerprintLab core: canonical fingerprint ids, defenses and surprisal.
- * Mirrors fplab/spec.py, fplab/defense.py and fplab/metrics.py exactly;
- * tests/test_js.mjs runs shared test vectors through both implementations. */
+/* Whorl core: canonical fingerprint ids, defenses and surprisal.
+ * Mirrors whorl/spec.py, whorl/defense.py and whorl/metrics.py exactly;
+ * tests/test_js_parity.py runs shared test vectors through both implementations. */
 (function (root) {
   'use strict';
-  var sha256 = (typeof module !== 'undefined' && module.exports) ? require('./sha256.js') : root.fplabSha256;
+  var sha256 = (typeof module !== 'undefined' && module.exports) ? require('./sha256.js') : root.whorlSha256;
 
   function keysOf(spec) { return spec.attributes.map(function (a) { return a.key; }); }
 
@@ -13,7 +13,7 @@
   function fingerprintId(attrs, keys) { return sha256(canonical(attrs, keys)).slice(0, 32); }
   function valueKey(key, value) { return sha256(key + '=' + value).slice(0, 16); }
 
-  // --- user agent reduction (same order and patterns as defense.py) ---
+  // User agent reduction: same order and patterns as defense.py.
   var BROWSERS = [
     ['Edge', /Edg(?:e|A|iOS)?\/(\d+)/], ['Opera', /(?:OPR|OPT)\/(\d+)/], ['Samsung', /SamsungBrowser\/(\d+)/],
     ['Firefox', /(?:Firefox|FxiOS)\/(\d+)/], ['Chrome', /(?:Chrome|CriOS|HeadlessChrome)\/(\d+)/],
@@ -89,5 +89,5 @@
     surprisal: surprisal, profileOf: profileOf, sha256: sha256
   };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
-  else root.FPLabCore = api;
+  else root.WhorlCore = api;
 })(this);

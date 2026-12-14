@@ -3,21 +3,18 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>FingerprintLab: how trackable is your browser?</title>
-<meta name="claude:search" content="A browser fingerprinting lab: scan your browser to see how unique it is without cookies, which attributes give you away in bits of entropy, and how normalization and noise defenses reduce uniqueness. Dark dashboard with a uniqueness score, per-attribute bars, and before-versus-after defense charts, like Cover Your Tracks or AmIUnique.">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%230b1220'/%3E%3Cg fill='none' stroke='%2338bdf8' stroke-width='2.4' stroke-linecap='round'%3E%3Cpath d='M9 21a7 7 0 0 1 14 0'/%3E%3Cpath d='M6 15a10 10 0 0 1 20 0'/%3E%3Cpath d='M13 22a3 3 0 0 1 6 0'/%3E%3C/g%3E%3C/svg%3E">
+<title>Whorl: how trackable is your browser?</title>
+<meta name="claude:search" content="Whorl is a browser fingerprinting lab: scan your browser to see how unique it is without cookies, which attributes give you away in bits of entropy, and how normalization and noise defenses reduce uniqueness. Clean white dashboard with a cobalt header band, a uniqueness score, per-attribute bars and before-versus-after defense charts, similar to Cover Your Tracks or AmIUnique.">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="stylesheet" href="css/app.css">
 </head>
 <body>
 <header class="topbar">
-  <div class="brand">
-    <svg class="logo" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8"/><g><path d="M9 21a7 7 0 0 1 14 0"/><path d="M6 15a10 10 0 0 1 20 0"/><path d="M13 22a3 3 0 0 1 6 0"/></g></svg>
-    <div>
-      <div class="brand-name">Fingerprint<span>Lab</span></div>
-      <div class="brand-tag">Browser tracking without cookies, measured</div>
-    </div>
-  </div>
-  <div class="dataset-picker" role="group" aria-label="Dataset">
+  <a class="brand" href="./" aria-label="Whorl home">
+    <img src="img/logo.svg" alt="Whorl" class="logo" width="118" height="30">
+    <span class="brand-tag">Browser fingerprint privacy lab</span>
+  </a>
+  <div class="dataset-picker" role="group" aria-label="Dataset to compare with">
     <span class="picker-label">Compare with</span>
     <button type="button" data-source="all" class="seg on">All <span data-count="all">–</span></button>
     <button type="button" data-source="real" class="seg">Real <span data-count="real">–</span></button>
@@ -25,46 +22,45 @@
   </div>
 </header>
 
-<div id="mode-banner" class="banner" hidden></div>
-
-<main>
-  <!-- Step 1: privacy notice and consent -->
-  <section id="intro" class="card intro">
-    <div class="intro-text">
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-text">
       <h1>Can websites recognise you after you delete your cookies?</h1>
-      <p>Every browser reveals small details: screen size, fonts, graphics card, time zone, how it draws text. Together they often form a
-        <strong>fingerprint</strong> unique enough to follow you across sites without cookies. FingerprintLab reads 22 of these attributes,
-        measures how identifying each one is (entropy in bits), and tests how much two defenses—normalization and noise—hide you.</p>
-      <div class="intro-actions">
+      <p>Every browser reveals small details: screen size, fonts, graphics card, time zone, the way it draws text. Together they often form a
+        <strong>fingerprint</strong> unique enough to follow you across sites without cookies. Whorl reads 22 of these details,
+        measures how identifying each one is, and tests how much two defenses, normalization and noise, hide you.</p>
+      <div class="hero-actions">
         <button id="scan-btn" class="primary" type="button">Scan my browser</button>
-        <span class="muted">Takes about a second. The scan runs on this device only.</span>
+        <span>Takes about a second and runs on this device only.</span>
       </div>
     </div>
     <aside class="notice" aria-labelledby="notice-title">
       <h2 id="notice-title">Privacy notice</h2>
       <ul>
-        <li><strong>Scanning stores nothing.</strong> Your fingerprint is compared with the dataset inside your browser using hashed counts.</li>
-        <li><strong>Contributing is optional</strong> and only happens if you tick the consent box and press “Contribute”.</li>
-        <li>If you contribute, we store the 22 attribute values below (long values only as hashes). <strong>No name, IP address, cookies or location.</strong></li>
-        <li>Purpose: a university Data Privacy course project measuring fingerprint uniqueness. Data is not shared or sold and is deleted when the course ends.</li>
-        <li>You get a deletion code and can remove your entry at any time. This browser keeps only your fingerprint ID in local storage, so you are not counted twice.</li>
+        <li><strong>Scanning stores nothing.</strong> Your fingerprint is compared with the dataset inside your browser, using hashed counts.</li>
+        <li><strong>Contributing is optional.</strong> It happens only if you tick the consent box and press “Contribute”.</li>
+        <li>If you contribute, the 22 attribute values are stored (long values only as hashes). No name, IP address, cookies or location.</li>
+        <li>Purpose: a university Data Privacy course project on fingerprint uniqueness. Data is not shared or sold and is deleted when the course ends.</li>
+        <li>You get a deletion code to remove your entry at any time. This browser keeps only your fingerprint ID in local storage, so you are not counted twice.</li>
       </ul>
-      <p class="muted small">Notice version <span id="consent-version">–</span></p>
+      <p class="small">Notice version <span id="consent-version">–</span></p>
     </aside>
-  </section>
+  </div>
+</section>
 
-  <div id="error" class="banner error" hidden></div>
+<div id="mode-banner" class="banner" hidden></div>
+<div id="error" class="banner error" role="alert" hidden></div>
 
-  <!-- Step 2: results -->
+<main>
   <section id="results" class="grid" hidden>
-    <article class="card panel" aria-labelledby="p1">
-      <h2 id="p1" class="panel-title"><span class="num">1</span> Your browser fingerprint</h2>
+    <article class="card" aria-labelledby="p1">
+      <h2 id="p1" class="card-title"><span class="step">1</span>Your browser fingerprint</h2>
       <div class="hero-num" id="hero-num">–</div>
       <p class="hero-sub" id="hero-sub"></p>
-      <div class="fp-id"><span class="muted">Fingerprint ID</span><code id="fp-id">–</code></div>
+      <div class="fp-id"><span>Fingerprint ID</span><code id="fp-id">–</code></div>
       <div id="verdict" class="verdict"></div>
       <div class="bits">
-        <div class="bits-bar" aria-hidden="true"><div id="bits-fill"></div><div id="bits-mark" class="mark"></div></div>
+        <div class="meter" aria-hidden="true"><div id="bits-fill"></div></div>
         <p id="bits-text"></p>
       </div>
       <div class="tiles">
@@ -73,53 +69,55 @@
       </div>
     </article>
 
-    <article class="card panel wide" aria-labelledby="p2">
-      <h2 id="p2" class="panel-title"><span class="num">2</span> What gives you away</h2>
-      <p class="muted small">Bars: bits of identifying information <em>your</em> value carries (−log<sub>2</sub> of its share in the dataset). Hover a row for details.</p>
+    <article class="card wide" aria-labelledby="p2">
+      <h2 id="p2" class="card-title"><span class="step">2</span>What gives you away</h2>
+      <p class="hint">Bars show the bits of identifying information your value carries: −log<sub>2</sub> of its share in the dataset. Hover a row for details.</p>
       <div class="attr-table" role="table" aria-label="Attributes">
-        <div class="attr-row head" role="row"><span role="columnheader">Attribute</span><span role="columnheader">Your value</span><span role="columnheader">Your bits</span><span role="columnheader" title="Dataset entropy of this attribute">Dataset H</span></div>
+        <div class="attr-row head" role="row">
+          <span role="columnheader">Attribute</span><span role="columnheader">Your value</span>
+          <span role="columnheader">Your bits</span><span role="columnheader" title="Entropy of this attribute in the dataset">Dataset H</span>
+        </div>
         <div id="attr-rows"></div>
       </div>
     </article>
 
-    <article class="card panel" aria-labelledby="p3">
-      <h2 id="p3" class="panel-title"><span class="num">3</span> Defense &amp; results</h2>
+    <article class="card" aria-labelledby="p3">
+      <h2 id="p3" class="card-title"><span class="step">3</span>Defenses</h2>
       <div class="seg-group" role="radiogroup" aria-label="Defense" id="profile-picker"></div>
-      <p class="muted small" id="profile-desc"></p>
+      <p class="hint" id="profile-desc"></p>
       <div class="defense-chart" id="defense-chart" role="img" aria-label="Uniqueness per defense"></div>
-      <p class="muted small">Share of dataset fingerprints that are unique, as seen by a tracker that ignores randomized attributes.</p>
-      <div class="you-under" id="you-under"></div>
+      <p class="hint">Share of dataset fingerprints that are unique, as seen by a tracker that ignores randomized attributes.</p>
+      <div id="you-under"></div>
       <div class="tiles">
-        <div class="tile"><div class="tile-num" id="tile-drop">–</div><div class="tile-label">uniqueness change</div></div>
+        <div class="tile"><div class="tile-num" id="tile-drop">–</div><div class="tile-label">change in uniqueness</div></div>
         <div class="tile"><div class="tile-num" id="tile-bits">–</div><div class="tile-label">bits left in your fingerprint</div></div>
       </div>
     </article>
   </section>
 
-  <!-- Step 3: dataset and contribution -->
   <section id="dataset" class="grid two" hidden>
-    <article class="card panel" aria-labelledby="p4">
-      <h2 id="p4" class="panel-title"><span class="num">4</span> The dataset</h2>
+    <article class="card" aria-labelledby="p4">
+      <h2 id="p4" class="card-title"><span class="step">4</span>The dataset</h2>
       <div class="stats" id="dataset-stats"></div>
       <h3 class="sub">Anonymity sets per defense</h3>
       <div class="legend" id="sets-legend"></div>
-      <div id="sets-chart" class="sets-chart"></div>
+      <div id="sets-chart"></div>
       <details class="table-view">
         <summary>Show as table</summary>
-        <div id="defense-table"></div>
+        <div id="defense-table" class="scroll"></div>
       </details>
     </article>
 
-    <article class="card panel" aria-labelledby="p5">
-      <h2 id="p5" class="panel-title"><span class="num">5</span> Contribute to the class dataset</h2>
+    <article class="card" aria-labelledby="p5">
+      <h2 id="p5" class="card-title"><span class="step">5</span>Contribute to the class dataset</h2>
       <div id="contribute-box">
         <label class="consent"><input type="checkbox" id="consent-box">
-          <span>I have read the privacy notice and I agree to store this browser's 22 fingerprint attributes (no name, IP or cookies) for the course project.</span></label>
-        <button id="contribute-btn" class="primary" type="button" disabled>Contribute my fingerprint</button>
-        <p class="muted small" id="contribute-msg"></p>
+          <span>I have read the privacy notice and agree to store this browser's 22 fingerprint attributes (no name, IP address or cookies) for the course project.</span></label>
+        <button id="contribute-btn" class="primary dark" type="button" disabled>Contribute my fingerprint</button>
+        <p class="hint" id="contribute-msg"></p>
       </div>
       <div id="receipt" class="receipt" hidden>
-        <p><strong>Thank you, stored.</strong> Keep this deletion code to remove your entry later:</p>
+        <p><strong>Stored. Thank you.</strong> Keep this deletion code to remove your entry later:</p>
         <code id="deletion-code"></code>
       </div>
       <h3 class="sub">Delete my contribution</h3>
@@ -127,13 +125,14 @@
         <input id="delete-input" type="text" placeholder="Deletion code" autocomplete="off" aria-label="Deletion code">
         <button type="submit" class="ghost">Delete</button>
       </form>
-      <p class="muted small" id="delete-msg"></p>
+      <p class="hint" id="delete-msg"></p>
     </article>
   </section>
 </main>
 
 <footer class="foot">
-  <p>FingerprintLab · Data Privacy course project. Collection engine: entropy sources of
+  <img src="img/mark.svg" alt="" width="22" height="22">
+  <p>Whorl, a Data Privacy course project. Collection engine: the entropy sources of
     <a href="https://github.com/fingerprintjs/fingerprintjs/tree/v3.4.2" rel="noopener">FingerprintJS v3.4.2</a> (MIT licence), with its telemetry removed.
     Metrics follow Eckersley (2010) and Laperdrix et al. (2016). <span id="synthetic-note"></span></p>
 </footer>

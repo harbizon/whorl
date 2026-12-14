@@ -10,7 +10,7 @@ from pathlib import Path
 
 from . import spec
 
-DEFAULT_DB = spec.ROOT / "data" / "fingerprintlab.sqlite3"
+DEFAULT_DB = spec.ROOT / "data" / "whorl.sqlite3"
 SOURCES = ("real", "synthetic")
 
 SCHEMA = """

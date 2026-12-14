@@ -1,5 +1,5 @@
 {
-  "_comment": "Single source of truth for FingerprintLab. Read by the Python backend (fplab/spec.py) and by the browser (web/js/spec.js). Order of 'attributes' defines the canonical fingerprint order.",
+  "_comment": "Single source of truth for Whorl. Read by the Python backend (whorl/spec.py) and by the browser (web/js/spec.js). Order of 'attributes' defines the canonical fingerprint order.",
   "version": 1,
   "consent_version": "2026-12-v1",
   "attributes": [

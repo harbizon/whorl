@@ -1,6 +1,6 @@
-# FingerprintLab results (synthetic dataset, N = 500)
+# Whorl results (synthetic dataset, N = 500)
 
-> Includes SYNTHETIC fingerprints generated with `python -m fplab seed` (seed 42). Synthetic numbers demonstrate the method; they are not measurements of real users.
+> Includes SYNTHETIC fingerprints generated with `python -m whorl seed` (seed 42). Synthetic numbers demonstrate the method; they are not measurements of real users.
 
 ## Overall
 

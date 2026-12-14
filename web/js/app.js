@@ -1,7 +1,7 @@
-/* FingerprintLab user interface. */
+/* Whorl user interface. */
 (function () {
   'use strict';
-  var Core = window.FPLabCore;
+  var Core = window.WhorlCore;
   var state = {
     spec: null, source: 'all', staticMode: false, staticBundle: null,
     summary: null, tables: null, attrs: null, details: null,
@@ -28,14 +28,14 @@
   async function getJSON(url, opts) {
     var r;
     try { r = await fetch(url, opts); } catch (e) {
-      throw new Error('the FingerprintLab server is not reachable (is `python run.py` still running?)');
+      throw new Error('the Whorl server is not reachable (is `python run.py` still running?)');
     }
     var body = await r.json().catch(function () { return {}; });
     if (!r.ok) throw new Error(body.error || ('HTTP ' + r.status));
     return body;
   }
 
-  // ---------------------------------------------------------------- data loading
+  // Data loading
   function loadScript(src) {
     return new Promise(function (resolve, reject) {
       var s = document.createElement('script');
@@ -56,8 +56,8 @@
       state.spec = await getJSON('spec.json');
     } else {
       state.staticMode = true;
-      if (!window.FPLAB_STATIC) await loadScript('data/demo.js');
-      state.staticBundle = window.FPLAB_STATIC;
+      if (!window.WHORL_DEMO) await loadScript('data/demo.js');
+      state.staticBundle = window.WHORL_DEMO;
       state.spec = state.staticBundle.spec;
       state.source = 'synthetic';
       var b = $('mode-banner');
@@ -71,7 +71,7 @@
   // Remember (on this device only) which fingerprint was contributed, so a
   // returning visitor is not counted as their own look-alike and does not
   // contribute twice. Only the fingerprint id is kept, never the deletion code.
-  var STORE_KEY = 'fplab:contributed';
+  var STORE_KEY = 'whorl:contributed';
   function rememberContribution(fpId) {
     try { if (fpId) localStorage.setItem(STORE_KEY, fpId); else localStorage.removeItem(STORE_KEY); } catch (e) { /* storage blocked */ }
   }
@@ -103,7 +103,7 @@
       'Comparisons include SYNTHETIC fingerprints (seeded generator, clearly labelled) so results exist before real participants contribute.';
   }
 
-  // ---------------------------------------------------------------- your position
+  // Your position
   function selfAdjust() {
     // If you contributed this exact fingerprint, your own row is in the dataset
     // (in "all" and "real"): do not count yourself as a look-alike.
@@ -133,7 +133,7 @@
     };
   }
 
-  // ---------------------------------------------------------------- rendering
+  // Rendering
   function renderPanel1() {
     var p = position('none');
     var total = p.others + 1;
@@ -148,8 +148,8 @@
     $('fp-id').textContent = p.fid.replace(/(.{8})/g, '$1 ').trim();
     var v = $('verdict');
     v.className = 'verdict ' + (p.matches === 0 ? 'bad' : p.matches < 5 ? 'warn' : 'good');
-    v.textContent = p.matches === 0 ? '⚠ Trackable: cookies cleared, still identified'
-      : p.matches < 5 ? '⚠ Small crowd: easy to narrow down' : '✓ Hidden in a crowd of ' + (p.matches + 1);
+    v.textContent = p.matches === 0 ? 'Trackable: cookies cleared, still identified'
+      : p.matches < 5 ? 'Small crowd: easy to narrow down' : 'Hidden in a crowd of ' + (p.matches + 1);
     var ratio = Math.min(1, p.jointBits / Math.max(p.neededBits, 0.001));
     $('bits-fill').style.width = (ratio * 100).toFixed(1) + '%';
     $('bits-fill').className = p.matches === 0 ? 'bad' : 'warn';
@@ -157,10 +157,10 @@
     $('bits-text').innerHTML = '';
     $('bits-text').append('Identifying information: ', el('strong', null, fmtBits(p.jointBits) + ' bits'),
       ' of the ' + fmtBits(p.neededBits) + ' bits needed to single you out of ' + total + '. ',
-      el('span', 'muted', '(Sum over attributes: ' + fmtBits(sumBits) + ' bits; it overcounts because attributes are correlated.)'));
+      el('span', null, '(Sum over attributes: ' + fmtBits(sumBits) + ' bits; it overcounts because attributes are correlated.)'));
     var synth = state.summary.counts ? state.summary.counts.synthetic : 0;
     if (state.source !== 'real' && synth) {
-      $('hero-sub').append(' ', el('span', 'muted', '(The dataset includes ' + synth + ' synthetic fingerprints.)'));
+      $('hero-sub').append(el('span', 'note', 'The dataset includes ' + synth + ' synthetic fingerprints.'));
     }
     $('tile-unique').textContent = pct(state.summary.joint.uniqueness, 0);
   }
@@ -245,13 +245,13 @@
     var cls = p.matches === 0 ? 'bad' : p.matches < 5 ? 'warn' : 'good';
     var line = el('div', 'verdict ' + cls,
       state.profile === 'none'
-        ? (p.matches === 0 ? '⚠ Without a defense you are unique' : '✓ Without a defense you blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : ''))
-        : (p.matches === 0 ? '⚠ If everyone used this defense, you would still be unique' :
-          '✓ If everyone used this defense, you would blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : '')));
+        ? (p.matches === 0 ? 'Without a defense you are unique' : 'Without a defense you blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : ''))
+        : (p.matches === 0 ? 'If everyone used this defense, you would still be unique' :
+          'If everyone used this defense, you would blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : '')));
     you.append(line);
     if (state.profile !== 'none') {
       var changed = state.spec.attributes.filter(function (a) { return p.seen[a.key] !== state.attrs[a.key]; });
-      you.append(el('p', 'muted small', changed.length + ' of 22 values changed: ' + changed.map(function (a) { return a.label; }).join(', ') + '.'));
+      you.append(el('p', null, changed.length + ' of 22 values changed: ' + changed.map(function (a) { return a.label; }).join(', ') + '.'));
     }
   }
 
@@ -267,10 +267,10 @@
         d.append(el('div', 'stat-num', kv[1]), el('div', 'stat-label', kv[0]));
         stats.append(d);
       });
-    if (state.source !== 'real') stats.append(el('p', 'muted small full', '* includes ' + (s.counts ? s.counts.synthetic : s.n) + ' synthetic fingerprints'));
+    if (state.source !== 'real') stats.append(el('p', 'full', '* includes ' + (s.counts ? s.counts.synthetic : s.n) + ' synthetic fingerprints'));
 
     var buckets = s.profiles[0].adaptive.distribution.map(function (d) { return d.bucket; });
-    var colors = ['#1d4ed8', '#3b82f6', '#93c5fd', '#e2e8f0'];
+    var colors = ['#1428c9', '#4f66ff', '#a3b0ff', '#dfe4ff'];
     var legend = $('sets-legend');
     legend.innerHTML = '';
     buckets.forEach(function (b, i) {
@@ -291,7 +291,7 @@
         var seg = el('span', 'sseg');
         seg.style.width = (d.share * 100) + '%';
         seg.style.background = colors[i];
-        seg.style.color = i < 2 ? '#fff' : '#0b1220';
+        seg.style.color = i < 2 ? '#ffffff' : '#12141a';
         seg.title = prof.label + ', set size ' + d.bucket + ': ' + pct(d.share) + ' of users (' + d.count + ')';
         if (d.share >= 0.08) seg.textContent = pct(d.share, 0);
         bar.append(seg);
@@ -344,14 +344,14 @@
     $('dataset').hidden = false;
   }
 
-  // ---------------------------------------------------------------- actions
+  // Actions
   async function scan() {
     var btn = $('scan-btn');
     btn.disabled = true;
     btn.textContent = 'Scanning…';
     showError('');
     try {
-      var r = await window.FPLabCollector.collect();
+      var r = await window.WhorlCollector.collect();
       state.attrs = r.attributes;
       state.details = r.details;
       renderAll();

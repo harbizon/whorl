@@ -1,10 +1,10 @@
 """Command line interface.
 
-  python -m fplab serve   [--host 127.0.0.1] [--port 8000] [--db PATH]
-  python -m fplab seed    [--n 500] [--seed 42] [--replace]
-  python -m fplab report  [--source all|real|synthetic] [--out results]
-  python -m fplab export-static [--n 500] [--seed 42]   (web/data/demo.js, for the serverless demo)
-  python -m fplab clear   --source real|synthetic
+  python -m whorl serve   [--host 127.0.0.1] [--port 8000] [--db PATH]
+  python -m whorl seed    [--n 500] [--seed 42] [--replace]
+  python -m whorl report  [--source all|real|synthetic] [--out results]
+  python -m whorl export-static [--n 500] [--seed 42]   (web/data/demo.js, for the serverless demo)
+  python -m whorl clear   --source real|synthetic
 """
 import argparse
 import webbrowser
@@ -27,7 +27,7 @@ def _lan_ip():
 
 
 def main(argv=None):
-    ap = argparse.ArgumentParser(prog="python -m fplab", description="FingerprintLab")
+    ap = argparse.ArgumentParser(prog="python -m whorl", description="Whorl")
     ap.add_argument("--db", default=str(DEFAULT_DB), help="SQLite database path")
     sub = ap.add_subparsers(dest="cmd", required=True)
 
@@ -61,14 +61,14 @@ def main(argv=None):
             httpd = make_server(args.host, args.port, args.db)
         except OSError as exc:
             print(f"Cannot listen on {args.host}:{args.port} ({exc.strerror or exc}).")
-            print(f"Is FingerprintLab already running? Try another port:  python run.py --port {args.port + 1}")
+            print(f"Is Whorl already running? Try another port:  python run.py --port {args.port + 1}")
             return 1
         counts = httpd.store.counts()
         if counts["all"] == 0:
             n = httpd.store.add_many(synthetic.generate(500, 42), "synthetic")
             print(f"Empty database: added {n} SYNTHETIC fingerprints (seed 42).")
         url = f"http://{'localhost' if args.host in ('127.0.0.1', '0.0.0.0') else args.host}:{args.port}/"
-        print(f"FingerprintLab running at {url}  (Ctrl+C to stop)")
+        print(f"Whorl running at {url}  (Ctrl+C to stop)")
         if args.host == "0.0.0.0":
             print(f"Others on the same network can open http://{_lan_ip()}:{args.port}/")
         print(f"Database: {args.db}  rows: {httpd.store.counts()}")

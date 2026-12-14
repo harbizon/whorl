@@ -7,8 +7,8 @@ import urllib.error
 import urllib.request
 from pathlib import Path
 
-from fplab import spec, synthetic
-from fplab.server import make_server
+from whorl import spec, synthetic
+from whorl.server import make_server
 
 
 class ServerTests(unittest.TestCase):
@@ -48,7 +48,7 @@ class ServerTests(unittest.TestCase):
     def test_static_files_and_headers(self):
         status, headers, body = self.req("/")
         self.assertEqual(status, 200)
-        self.assertIn(b"FingerprintLab", body)
+        self.assertIn(b"Whorl", body)
         self.assertIn("default-src 'self'", headers["Content-Security-Policy"])
         self.assertNotIn("Set-Cookie", headers)
         for path in ("/spec.json", "/js/app.js", "/css/app.css", "/vendor/fingerprintjs-3.4.2.js"):
@@ -69,7 +69,7 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.req("/does-not-exist.html")[0], 404)
 
     def test_path_traversal_blocked(self):
-        for path in ("/../fplab/server.py", "/%2e%2e/fplab/server.py", "/..%2f..%2fetc/passwd"):
+        for path in ("/../whorl/server.py", "/%2e%2e/whorl/server.py", "/..%2f..%2fetc/passwd"):
             self.assertEqual(self.req(path)[0], 404, path)
 
     def test_summary_and_tables(self):

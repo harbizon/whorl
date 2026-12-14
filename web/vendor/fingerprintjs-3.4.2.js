@@ -5,7 +5,7 @@
  * This software contains code from open-source projects:
  * MurmurHash3 by Karan Lyons (https://github.com/karanlyons/murmurHash3.js)
  *
- * MODIFIED for FingerprintLab (2026): removed the third-party monitoring request
+ * MODIFIED for Whorl (2026): removed the third-party monitoring request
  * in monitor(). No other changes. Original license: LICENSE-fingerprintjs.txt
  */
 
@@ -2687,7 +2687,7 @@ var FingerprintJS = (function (exports) {
      * Sends an unpersonalized AJAX request to collect installation statistics
      */
     function monitor() {
-        // FingerprintLab modification: the upstream installation-statistics request
+        // Whorl modification: the upstream installation-statistics request
         // to a third-party CDN was removed. This copy never makes network requests.
     }
     /**

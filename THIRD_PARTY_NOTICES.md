@@ -29,3 +29,7 @@ LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
 OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
 SOFTWARE.
 ```
+
+## Manrope typeface
+
+File: `web/fonts/manrope.woff2` (Latin subset from Google Fonts). Copyright 2018 The Manrope Project Authors. Licensed under the SIL Open Font License 1.1, full text in `web/fonts/OFL-manrope.txt`.

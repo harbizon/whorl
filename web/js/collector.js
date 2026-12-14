@@ -1,4 +1,4 @@
-/* FingerprintLab collector.
+/* Whorl collector.
  * Runs the entropy sources of FingerprintJS v3.4.2 (MIT, vendored in
  * web/vendor/) and turns their raw output into the 22 named string
  * attributes defined in spec.json. Long outputs (canvas images, font lists,
@@ -6,7 +6,7 @@
  * never stored. Nothing is sent anywhere by this file. */
 (function (root) {
   'use strict';
-  var sha256 = root.fplabSha256;
+  var sha256 = root.whorlSha256;
 
   function val(c, name) { return c[name] && 'value' in c[name] ? c[name].value : undefined; }
   function digest(x) { return sha256(typeof x === 'string' ? x : JSON.stringify(x)).slice(0, 12); }
@@ -83,5 +83,5 @@
     return { attributes: fromComponents(result.components), details: details(result.components) };
   }
 
-  root.FPLabCollector = { collect: collect, fromComponents: fromComponents };
+  root.WhorlCollector = { collect: collect, fromComponents: fromComponents };
 })(this);
