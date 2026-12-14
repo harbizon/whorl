@@ -1,0 +1,35 @@
+{
+  "_comment": "Single source of truth for FingerprintLab. Read by the Python backend (fplab/spec.py) and by the browser (web/js/spec.js). Order of 'attributes' defines the canonical fingerprint order.",
+  "version": 1,
+  "consent_version": "2026-12-v1",
+  "attributes": [
+    {"key": "userAgent",           "label": "User agent",            "group": "Browser",  "normalize": {"op": "ua_reduce"}},
+    {"key": "platform",            "label": "Platform",              "group": "Browser",  "normalize": null},
+    {"key": "vendor",              "label": "Vendor / engine",       "group": "Browser",  "normalize": null},
+    {"key": "languages",           "label": "Languages",             "group": "Locale",   "normalize": {"op": "set", "value": "en-US"}},
+    {"key": "timezone",            "label": "Time zone",             "group": "Locale",   "normalize": {"op": "set", "value": "UTC"}},
+    {"key": "screen",              "label": "Screen resolution",     "group": "Display",  "normalize": {"op": "bucket_screen", "step": [200, 100]}},
+    {"key": "screenFrame",         "label": "Screen frame (taskbar)","group": "Display",  "normalize": {"op": "set", "value": "0,0,0,0"}},
+    {"key": "pixelRatio",          "label": "Pixel ratio",           "group": "Display",  "normalize": {"op": "set", "value": "1"}},
+    {"key": "colorDepth",          "label": "Color depth",           "group": "Display",  "normalize": {"op": "set", "value": "24"}},
+    {"key": "mediaPrefs",          "label": "Display preferences",   "group": "Display",  "normalize": {"op": "set", "value": "srgb|sdr|contrast:0|motion:0|forced:0|inverted:0|mono:0"}},
+    {"key": "hardwareConcurrency", "label": "CPU cores",             "group": "Hardware", "normalize": {"op": "set", "value": "4"}},
+    {"key": "deviceMemory",        "label": "Device memory (GB)",    "group": "Hardware", "normalize": {"op": "set", "value": "8"}},
+    {"key": "touch",               "label": "Touch support",         "group": "Hardware", "normalize": null},
+    {"key": "webgl",               "label": "WebGL GPU",             "group": "Hardware", "normalize": {"op": "set", "value": "generic | generic"}},
+    {"key": "misc",                "label": "CPU arch / PDF viewer", "group": "Hardware", "normalize": null},
+    {"key": "canvas",              "label": "Canvas rendering",      "group": "Rendering","normalize": null, "noise": true},
+    {"key": "audio",               "label": "Audio signal",          "group": "Rendering","normalize": null, "noise": true},
+    {"key": "fontPreferences",     "label": "Text metrics",          "group": "Rendering","normalize": null, "noise": true},
+    {"key": "math",                "label": "Math precision",        "group": "Rendering","normalize": null},
+    {"key": "fonts",               "label": "Installed fonts",       "group": "Software", "normalize": {"op": "set", "value": "standard font set"}},
+    {"key": "plugins",             "label": "Plugins",               "group": "Software", "normalize": {"op": "set", "value": "standard PDF plugins"}},
+    {"key": "storage",             "label": "Storage & cookies",     "group": "Software", "normalize": null}
+  ],
+  "profiles": [
+    {"key": "none",            "label": "No defense",           "normalize": false, "noise": false},
+    {"key": "noise",           "label": "Noise only",           "normalize": false, "noise": true},
+    {"key": "normalize",       "label": "Normalization",        "normalize": true,  "noise": false},
+    {"key": "normalize_noise", "label": "Normalization + noise","normalize": true,  "noise": true}
+  ]
+}
