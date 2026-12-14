@@ -8,6 +8,10 @@ Whorl is a browser fingerprint privacy lab, built as a Data Privacy course proje
 
 ---
 
+## Try it online (no install)
+
+Open **<https://harbizon.github.io/whorl/>** in any browser and press **Scan my browser**. The result appears in about a second: how unique your browser is, which attributes give you away, and how much each defense helps. The online demo compares your browser with the 500 synthetic fingerprints and stores nothing. Running the Python app below is optional; it adds the real-participant database.
+
 ## Quick start (2 minutes)
 
 Requirements: **Python 3.10 or newer**. Nothing else to install: the backend uses only the Python standard library and the frontend has no build step.
@@ -142,6 +146,8 @@ results/               generated results for the report
 ---
 
 ## بالعربي: التشغيل بسرعة
+
+للتجربة بدون تثبيت: افتح <https://harbizon.github.io/whorl/> واضغط **Scan my browser**. للتشغيل الكامل على جهازك:
 
 1. نزّل Python 3.10 أو أحدث من python.org (على ويندوز فعّل خيار *Add Python to PATH*).
 2. نزّل المشروع وافتح المجلد بالطرفية واكتب: `python run.py`
