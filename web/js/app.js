@@ -5,7 +5,7 @@
   var state = {
     spec: null, source: 'all', staticMode: false, staticBundle: null,
     summary: null, tables: null, attrs: null, details: null,
-    profile: 'none', contributed: null  // {fpId, sources}
+    profile: 'none'
   };
   var PROFILE_HELP = {
     none: 'The browser reports its real values. This is what most browsers do today.',
@@ -26,31 +26,57 @@
   function showError(msg) { var e = $('error'); e.textContent = msg; e.hidden = !msg; }
 
   async function getJSON(url, opts) {
-    var r = await fetch(url, opts);
+    var r;
+    try { r = await fetch(url, opts); } catch (e) {
+      throw new Error('the FingerprintLab server is not reachable (is `python run.py` still running?)');
+    }
     var body = await r.json().catch(function () { return {}; });
     if (!r.ok) throw new Error(body.error || ('HTTP ' + r.status));
     return body;
   }
 
   // ---------------------------------------------------------------- data loading
-  async function loadSpec() {
-    state.spec = await getJSON('spec.json');
-    $('consent-version').textContent = state.spec.consent_version;
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      s.src = src;
+      s.onload = resolve;
+      s.onerror = function () { reject(new Error('could not load ' + src)); };
+      document.body.append(s);
+    });
   }
 
   async function detectMode() {
-    try {
-      await getJSON('api/health');
+    var server = false;
+    if (location.protocol !== 'file:') {
+      try { await getJSON('api/health'); server = true; } catch (e) { server = false; }
+    }
+    if (server) {
       state.staticMode = false;
-    } catch (e) {
+      state.spec = await getJSON('spec.json');
+    } else {
       state.staticMode = true;
-      state.staticBundle = await getJSON('data/demo.json');
+      if (!window.FPLAB_STATIC) await loadScript('data/demo.js');
+      state.staticBundle = window.FPLAB_STATIC;
+      state.spec = state.staticBundle.spec;
       state.source = 'synthetic';
       var b = $('mode-banner');
       b.textContent = 'Demo mode: no server is running, so your browser is compared with ' +
         state.staticBundle.summary.n + ' SYNTHETIC fingerprints and contributing is disabled. Run the Python app to collect real data.';
       b.hidden = false;
     }
+    $('consent-version').textContent = state.spec.consent_version;
+  }
+
+  // Remember (on this device only) which fingerprint was contributed, so a
+  // returning visitor is not counted as their own look-alike and does not
+  // contribute twice. Only the fingerprint id is kept, never the deletion code.
+  var STORE_KEY = 'fplab:contributed';
+  function rememberContribution(fpId) {
+    try { if (fpId) localStorage.setItem(STORE_KEY, fpId); else localStorage.removeItem(STORE_KEY); } catch (e) { /* storage blocked */ }
+  }
+  function contributedId() {
+    try { return localStorage.getItem(STORE_KEY); } catch (e) { return null; }
   }
 
   async function loadData() {
@@ -78,15 +104,17 @@
   }
 
   // ---------------------------------------------------------------- your position
-  function selfAdjust(profileKey) {
-    // If you contributed, your own row is in the dataset: do not count yourself.
-    var c = state.contributed;
-    return c && c.sources.indexOf(state.source) >= 0 ? 1 : 0;
+  function selfAdjust() {
+    // If you contributed this exact fingerprint, your own row is in the dataset
+    // (in "all" and "real"): do not count yourself as a look-alike.
+    if (state.staticMode || state.source === 'synthetic') return 0;
+    var id = Core.fingerprintId(state.attrs, Core.keysOf(state.spec));
+    return contributedId() === id && (state.tables.joint.none[id] || 0) > 0 ? 1 : 0;
   }
 
   function position(profileKey) {
     var spec = state.spec, n = state.tables.n;
-    var self = selfAdjust(profileKey);
+    var self = Math.min(selfAdjust(), state.tables.n);
     var others = n - self;
     var seen = Core.applyDefense(spec, state.attrs, profileKey);
     var keys = Core.trackerKeys(spec, profileKey);
@@ -130,6 +158,10 @@
     $('bits-text').append('Identifying information: ', el('strong', null, fmtBits(p.jointBits) + ' bits'),
       ' of the ' + fmtBits(p.neededBits) + ' bits needed to single you out of ' + total + '. ',
       el('span', 'muted', '(Sum over attributes: ' + fmtBits(sumBits) + ' bits; it overcounts because attributes are correlated.)'));
+    var synth = state.summary.counts ? state.summary.counts.synthetic : 0;
+    if (state.source !== 'real' && synth) {
+      $('hero-sub').append(' ', el('span', 'muted', '(The dataset includes ' + synth + ' synthetic fingerprints.)'));
+    }
     $('tile-unique').textContent = pct(state.summary.joint.uniqueness, 0);
   }
 
@@ -212,8 +244,8 @@
     you.innerHTML = '';
     var cls = p.matches === 0 ? 'bad' : p.matches < 5 ? 'warn' : 'good';
     var line = el('div', 'verdict ' + cls,
-      p.matches === 0 ? '⚠ With this defense you are still unique' :
-        '✓ With this defense you blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : ''));
+      p.matches === 0 ? '⚠ If everyone used this defense, you would still be unique' :
+        '✓ If everyone used this defense, you would blend in with ' + p.matches + ' other browser' + (p.matches > 1 ? 's' : ''));
     you.append(line);
     if (state.profile !== 'none') {
       var changed = state.spec.attributes.filter(function (a) { return p.seen[a.key] !== state.attrs[a.key]; });
@@ -280,6 +312,15 @@
     $('defense-table').append(tbl);
 
     var cb = $('consent-box'), btn = $('contribute-btn');
+    var already = !state.staticMode && contributedId() === Core.fingerprintId(state.attrs, Core.keysOf(state.spec));
+    if (already && $('receipt').hidden) {
+      cb.disabled = true; btn.disabled = true;
+      $('contribute-msg').textContent = 'This browser already contributed this fingerprint from this device. Use your deletion code below to remove it.';
+    } else if (!state.staticMode) {
+      cb.disabled = false;
+      btn.disabled = !cb.checked;
+      if (/already contributed/.test($('contribute-msg').textContent)) $('contribute-msg').textContent = '';
+    }
     if (state.staticMode) {
       cb.disabled = true; btn.disabled = true;
       $('contribute-msg').textContent = 'Contributing needs the Python server (see README).';
@@ -331,7 +372,7 @@
         method: 'POST', headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ consent: true, consent_version: state.spec.consent_version, attributes: state.attrs })
       });
-      state.contributed = { fpId: res.fp_id, sources: ['all', 'real'] };
+      rememberContribution(res.fp_id);
       await loadData();
       $('deletion-code').textContent = res.deletion_code;
       $('receipt').hidden = false;
@@ -353,8 +394,8 @@
       });
       $('delete-msg').textContent = res.deleted ? 'Deleted. Your fingerprint is no longer in the dataset.' : 'No entry found for this code.';
       if (res.deleted) {
-        if (state.contributed) {
-          state.contributed = null;
+        if (contributedId()) {
+          rememberContribution(null);
           $('receipt').hidden = true;
           $('contribute-box').hidden = false;
           $('consent-box').checked = false;
@@ -370,16 +411,25 @@
     }
   }
 
+  var ready = null;  // resolves when the dataset is loaded
+
   async function init() {
-    try {
-      await loadSpec();
-      await detectMode();
-      await loadData();
-    } catch (e) {
-      showError('Could not load data: ' + e.message);
-      return;
-    }
-    $('scan-btn').addEventListener('click', scan);
+    // Bind the scan button at once: a click before the data has loaded waits for it.
+    $('scan-btn').addEventListener('click', async function () {
+      if (!(await ready)) return;
+      scan();
+    });
+    ready = (async function () {
+      try {
+        await detectMode();
+        await loadData();
+        return true;
+      } catch (e) {
+        showError('Could not load data: ' + e.message);
+        return false;
+      }
+    })();
+    if (!(await ready)) return;
     $('consent-box').addEventListener('change', function () { $('contribute-btn').disabled = !this.checked || !state.attrs; });
     $('contribute-btn').addEventListener('click', contribute);
     $('delete-form').addEventListener('submit', deleteEntry);

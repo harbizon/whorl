@@ -21,6 +21,7 @@ from . import metrics, spec
 from .storage import Store
 
 MAX_BODY = 64 * 1024
+MAX_REAL_ROWS = 20000  # protects the class dataset from being flooded
 SOURCES = ("all", "real", "synthetic")
 
 mimetypes.add_type("text/javascript", ".js")
@@ -63,8 +64,10 @@ def validate_submission(payload):
         return None, f"missing attributes: {missing[:5]}"
     for k in keys:
         v = attrs[k]
-        if not isinstance(v, str) or len(v) > 512:
-            return None, f"attribute {k} must be a string of at most 512 characters"
+        if not isinstance(v, str) or not v or len(v) > 512:
+            return None, f"attribute {k} must be a non-empty string of at most 512 characters"
+        if any(ord(ch) < 32 or ord(ch) == 127 for ch in v):
+            return None, f"attribute {k} contains control characters"
     return {k: attrs[k] for k in keys}, None
 
 
@@ -99,7 +102,10 @@ def make_handler(store, cache):
             return src if src in SOURCES else None
 
         def _body(self):
-            length = int(self.headers.get("Content-Length") or 0)
+            try:
+                length = int(self.headers.get("Content-Length") or 0)
+            except ValueError:
+                return None
             if length <= 0 or length > MAX_BODY:
                 return None
             try:
@@ -134,6 +140,8 @@ def make_handler(store, cache):
                 attrs, err = validate_submission(payload)
                 if err:
                     return self._json(400, {"error": err})
+                if store.counts()["real"] >= MAX_REAL_ROWS:
+                    return self._json(503, {"error": "the dataset is full; ask the organiser"})
                 row_id, token = store.add(attrs, "real", spec.load_spec()["consent_version"])
                 return self._json(201, {"stored": True, "fp_id": spec.fingerprint_id(attrs),
                                         "deletion_code": token})

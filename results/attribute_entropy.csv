@@ -1,7 +1,7 @@
 attribute,label,entropy_bits,normalized_entropy,distinct_values,top_value_share
 userAgent,User agent,4.6022,0.5133,69,0.188
 platform,Platform,2.1647,0.2414,6,0.342
-vendor,Vendor / engine,1.0291,0.1148,4,0.788
+vendor,Vendor / engine,0.9413,0.105,3,0.788
 languages,Languages,3.1999,0.3569,14,0.248
 timezone,Time zone,0.6859,0.0765,10,0.914
 screen,Screen resolution,4.8033,0.5357,68,0.17

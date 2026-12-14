@@ -31,13 +31,13 @@ python -m fplab seed --n 500 --seed 42 --replace   # (re)create the synthetic da
 python -m fplab report --source all            # write results/ (tables, CSV, SVG charts) for the report
 python -m fplab report --source real           # results from real (consenting) participants only
 python -m fplab clear --source real            # delete all real contributions (e.g. at course end)
-python -m fplab export-static                  # rebuild web/data/demo.json for the serverless demo
-python -m unittest -v                          # run the 24 automated tests
+python -m fplab export-static                  # rebuild web/data/demo.js for the serverless demo
+python -m unittest -v                          # run the 27 automated tests
 ```
 
 ### Serverless demo
 
-Opening `web/index.html` through any static web host (without the Python server) runs **demo mode**: your browser is compared with the 500 synthetic fingerprints in `web/data/demo.json`, and contributing is disabled.
+Double-clicking `web/index.html`, or putting the `web/` folder on any static web host, runs **demo mode** without the Python server: your browser is compared with the 500 synthetic fingerprints in `web/data/demo.js`, and contributing is disabled.
 
 ---
 
@@ -75,7 +75,7 @@ Rules are data in [`web/spec.json`](web/spec.json), implemented identically in P
 | Normalization | 57.6% | 8.04 bits | 57.6% |
 | Normalization + noise | **22.8%** | 6.32 bits | 22.8% |
 
-Full tables: [`results/results.md`](results/results.md). These numbers come from **synthetic** data and illustrate the method; re-run `python -m fplab report --source real` once classmates have contributed. For comparison, published studies found 83.6% (Eckersley 2010, N≈470k) and 89.4% (Laperdrix et al. 2016, N≈118k) of browsers unique.
+Full tables: [`results/results.md`](results/results.md). With other seeds the numbers move by a few points (seed 7: 88.4% → 17.0%; seed 123: 89.8% → 21.2%). With N = 2000 uniqueness falls to 76.8% → 8.2%: bigger crowds hide people better, the effect reported by Gómez-Boix et al. (2018). These numbers come from **synthetic** data and illustrate the method; re-run `python -m fplab report --source real` once classmates have contributed. For comparison, published studies found 83.6% (Eckersley 2010, N≈470k) and 89.4% (Laperdrix et al. 2016, N≈118k) of browsers unique.
 
 ---
 
@@ -86,6 +86,15 @@ Full tables: [`results/results.md`](results/results.md). These numbers come from
 * **Local comparison.** To show “1 in N”, the browser downloads hashed frequency tables (`/api/tables`) and compares itself locally, so your fingerprint never leaves your device unless you contribute.
 * **Right to erasure.** Contributors get a random deletion code; only its hash is stored. `POST /api/delete` removes the entry.
 * **No third parties.** The vendored FingerprintJS copy had a telemetry request to a third-party CDN; it was removed. Strict Content-Security-Policy (`default-src 'self'`).
+
+## Limitations (read before quoting numbers)
+
+* **Second visits are simulated.** Re-identification assumes stable attributes do not change between two visits. Real fingerprints drift (browser updates, new fonts, zoom), so real linkability is somewhat lower than uniqueness.
+* **"If everyone used it".** Each defense is applied to the whole dataset. One person using a rare defense alone can become *more* unique, which is why Tor Browser makes all its users look alike.
+* **Small samples look more unique.** Uniqueness depends on dataset size; compare percentages only between datasets of similar N.
+* **Synthetic data reflects assumptions.** The generator's distributions are plausible guesses, not measurements.
+* **22 attributes only.** Real trackers also use IP address, TLS and HTTP header fingerprints, behaviour and more; this project measures the browser-side JavaScript surface.
+* **Browsers tested automatically:** Chrome (desktop and phone sizes), including simulated privacy settings (randomized canvas as in Brave, blocked canvas/WebGL, no audio API, blocked storage) and opening the page from disk. Firefox and Safari use the same FingerprintJS sources but were not run automatically here.
 
 ## Synthetic data disclosure
 
@@ -109,7 +118,7 @@ web/                   frontend (plain HTML/CSS/JS, no build)
   js/sha256.js         SHA-256 (works on plain-http LAN addresses too)
   js/app.js            dashboard
   vendor/              FingerprintJS v3.4.2 (MIT), telemetry removed
-tests/                 24 tests: metrics, defenses, synthetic data, API, JS/Python parity
+tests/                 27 tests: metrics, defenses, synthetic data, API, JS/Python parity, demo data
 results/               generated results for the report
 ```
 

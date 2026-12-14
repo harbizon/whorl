@@ -11,7 +11,7 @@
 | Unique fingerprints | 449 (89.8%) |
 | Entropy of full fingerprint | 8.71 bits (max log2 N = 8.97) |
 | Normalized entropy | 0.971 |
-| Sum of attribute entropies | 52.72 bits (overestimates: attributes are correlated) |
+| Sum of attribute entropies | 52.63 bits (overestimates: attributes are correlated) |
 | Bits needed to single out one user | 8.97 |
 
 ## Entropy per attribute
@@ -34,9 +34,9 @@
 | Audio signal | 1.69 | 0.188 | 6 | 61.8% |
 | Screen frame (taskbar) | 1.64 | 0.183 | 7 | 60.0% |
 | Device memory (GB) | 1.31 | 0.146 | 3 | 63.4% |
-| Vendor / engine | 1.03 | 0.115 | 4 | 78.8% |
 | Plugins | 1.00 | 0.112 | 2 | 50.6% |
 | Touch support | 0.97 | 0.109 | 2 | 59.4% |
+| Vendor / engine | 0.94 | 0.105 | 3 | 78.8% |
 | Time zone | 0.69 | 0.076 | 10 | 91.4% |
 | Storage & cookies | 0.32 | 0.036 | 2 | 94.2% |
 | Color depth | 0.20 | 0.023 | 2 | 96.8% |

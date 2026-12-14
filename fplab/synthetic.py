@@ -152,7 +152,7 @@ def _engine(browser):
 
 def _vendor(browser, ios=False):
     if ios or browser == "Safari":
-        return "Apple Computer, Inc.|" + ("chrome" if browser == "Chrome" else "")
+        return "Apple Computer, Inc.|"
     if browser == "Firefox":
         return "|"
     flavor = {"Chrome": "chrome", "Edge": "chrome", "Opera": "chrome", "Samsung": "chrome"}[browser]

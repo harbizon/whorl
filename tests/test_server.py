@@ -54,6 +54,20 @@ class ServerTests(unittest.TestCase):
         for path in ("/spec.json", "/js/app.js", "/css/app.css", "/vendor/fingerprintjs-3.4.2.js"):
             self.assertEqual(self.req(path)[0], 200, path)
 
+    def test_bad_content_length(self):
+        import http.client
+        conn = http.client.HTTPConnection("127.0.0.1", self.httpd.server_address[1], timeout=5)
+        conn.putrequest("POST", "/api/submit")
+        conn.putheader("Content-Length", "abc")
+        conn.endheaders()
+        resp = conn.getresponse()
+        self.assertEqual(resp.status, 400)
+        conn.close()
+
+    def test_unknown_routes(self):
+        self.assertEqual(self.req("/api/nope", {"a": 1})[0], 404)
+        self.assertEqual(self.req("/does-not-exist.html")[0], 404)
+
     def test_path_traversal_blocked(self):
         for path in ("/../fplab/server.py", "/%2e%2e/fplab/server.py", "/..%2f..%2fetc/passwd"):
             self.assertEqual(self.req(path)[0], 404, path)
@@ -85,7 +99,10 @@ class ServerTests(unittest.TestCase):
         self.assertEqual(self.submit(attributes=missing)[0], 400)
         self.assertEqual(self.submit(attributes=dict(self.attrs, canvas=5))[0], 400)
         self.assertEqual(self.submit(attributes=dict(self.attrs, canvas="x" * 600))[0], 400)
+        self.assertEqual(self.submit(attributes=dict(self.attrs, canvas=""))[0], 400)
+        self.assertEqual(self.submit(attributes=dict(self.attrs, canvas="a\nuserAgent=x"))[0], 400)
         self.assertEqual(self.req("/api/submit", raw=b"not json")[0], 400)
+        self.assertEqual(self.req("/api/submit", raw=b"[1, 2]")[0], 400)
         self.assertEqual(self.req("/api/submit", raw=b"x" * (70 * 1024))[0], 400)
 
     def test_submit_then_delete(self):

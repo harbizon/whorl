@@ -56,7 +56,7 @@
         '|pdf:' + (val(c, 'pdfViewerEnabled') === undefined ? 'na' : val(c, 'pdfViewerEnabled')) +
         '|oscpu:' + (val(c, 'osCpu') || 'na'),
       canvas: canvasValue,
-      audio: audio === undefined ? 'n/a' : String(audio),
+      audio: audio === undefined ? 'n/a' : ({ '-1': 'n/a (suspended)', '-2': 'n/a (unsupported)', '-3': 'n/a (timeout)' }[String(audio)] || String(audio)),
       fontPreferences: val(c, 'fontPreferences') ? '#' + digest(val(c, 'fontPreferences')) : 'n/a',
       math: val(c, 'math') ? '#' + digest(val(c, 'math')) : 'n/a',
       fonts: fonts.length + ' fonts #' + digest(fonts.join(',')),

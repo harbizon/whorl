@@ -3,15 +3,27 @@
   python -m fplab serve   [--host 127.0.0.1] [--port 8000] [--db PATH]
   python -m fplab seed    [--n 500] [--seed 42] [--replace]
   python -m fplab report  [--source all|real|synthetic] [--out results]
-  python -m fplab export-static [--n 500] [--seed 42]   (data for the serverless demo)
+  python -m fplab export-static [--n 500] [--seed 42]   (web/data/demo.js, for the serverless demo)
   python -m fplab clear   --source real|synthetic
 """
 import argparse
-import json
 import webbrowser
 
 from . import report, spec, synthetic
 from .storage import DEFAULT_DB, Store
+
+
+def _lan_ip():
+    """Best guess of this computer's address on the local network (sends nothing)."""
+    import socket
+    s = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+    try:
+        s.connect(("10.255.255.255", 1))  # UDP connect only selects a route; no packet is sent
+        return s.getsockname()[0]
+    except OSError:
+        return "<this-computer-IP>"
+    finally:
+        s.close()
 
 
 def main(argv=None):
@@ -34,7 +46,7 @@ def main(argv=None):
     s.add_argument("--out", default=str(spec.ROOT / "results"))
     s.add_argument("--seed", type=int, default=42, help="only used for the label in results.md")
 
-    s = sub.add_parser("export-static", help="write web/data/demo.json for the serverless demo")
+    s = sub.add_parser("export-static", help="write web/data/demo.js for the serverless demo")
     s.add_argument("--n", type=int, default=500)
     s.add_argument("--seed", type=int, default=42)
 
@@ -45,13 +57,20 @@ def main(argv=None):
 
     if args.cmd == "serve":
         from .server import make_server
-        httpd = make_server(args.host, args.port, args.db)
+        try:
+            httpd = make_server(args.host, args.port, args.db)
+        except OSError as exc:
+            print(f"Cannot listen on {args.host}:{args.port} ({exc.strerror or exc}).")
+            print(f"Is FingerprintLab already running? Try another port:  python run.py --port {args.port + 1}")
+            return 1
         counts = httpd.store.counts()
         if counts["all"] == 0:
             n = httpd.store.add_many(synthetic.generate(500, 42), "synthetic")
             print(f"Empty database: added {n} SYNTHETIC fingerprints (seed 42).")
         url = f"http://{'localhost' if args.host in ('127.0.0.1', '0.0.0.0') else args.host}:{args.port}/"
         print(f"FingerprintLab running at {url}  (Ctrl+C to stop)")
+        if args.host == "0.0.0.0":
+            print(f"Others on the same network can open http://{_lan_ip()}:{args.port}/")
         print(f"Database: {args.db}  rows: {httpd.store.counts()}")
         if args.open:
             webbrowser.open(url)
@@ -77,9 +96,9 @@ def main(argv=None):
         print(f"Wrote results to {args.out}/")
     elif args.cmd == "export-static":
         bundle = report.static_bundle(synthetic.generate(args.n, args.seed))
-        path = spec.WEB_DIR / "data" / "demo.json"
+        path = spec.WEB_DIR / "data" / "demo.js"
         path.parent.mkdir(exist_ok=True)
-        path.write_text(json.dumps(bundle, separators=(",", ":")), encoding="utf-8")
+        path.write_text(report.static_script(bundle), encoding="utf-8")
         print(f"Wrote {path} ({path.stat().st_size // 1024} KB)")
     elif args.cmd == "clear":
         print(f"Deleted {store.clear(args.source)} {args.source} rows.")

@@ -26,9 +26,9 @@
       "key": "vendor",
       "label": "Vendor / engine",
       "group": "Browser",
-      "entropy": 1.0291,
-      "normalized_entropy": 0.1148,
-      "distinct": 4,
+      "entropy": 0.9413,
+      "normalized_entropy": 0.105,
+      "distinct": 3,
       "unique_values": 0,
       "top_share": 0.788
     },
@@ -343,9 +343,9 @@
           "key": "vendor",
           "label": "Vendor / engine",
           "group": "Browser",
-          "entropy": 1.0291,
-          "normalized_entropy": 0.1148,
-          "distinct": 4,
+          "entropy": 0.9413,
+          "normalized_entropy": 0.105,
+          "distinct": 3,
           "unique_values": 0,
           "top_share": 0.788
         },
@@ -657,9 +657,9 @@
           "key": "vendor",
           "label": "Vendor / engine",
           "group": "Browser",
-          "entropy": 1.0291,
-          "normalized_entropy": 0.1148,
-          "distinct": 4,
+          "entropy": 0.9413,
+          "normalized_entropy": 0.105,
+          "distinct": 3,
           "unique_values": 0,
           "top_share": 0.788
         },
@@ -944,9 +944,9 @@
           "key": "vendor",
           "label": "Vendor / engine",
           "group": "Browser",
-          "entropy": 1.0291,
-          "normalized_entropy": 0.1148,
-          "distinct": 4,
+          "entropy": 0.9413,
+          "normalized_entropy": 0.105,
+          "distinct": 3,
           "unique_values": 0,
           "top_share": 0.788
         },
@@ -1258,9 +1258,9 @@
           "key": "vendor",
           "label": "Vendor / engine",
           "group": "Browser",
-          "entropy": 1.0291,
-          "normalized_entropy": 0.1148,
-          "distinct": 4,
+          "entropy": 0.9413,
+          "normalized_entropy": 0.105,
+          "distinct": 3,
           "unique_values": 0,
           "top_share": 0.788
         },
@@ -1459,5 +1459,5 @@
       }
     ]
   },
-  "sum_of_attribute_entropies": 52.718
+  "sum_of_attribute_entropies": 52.63
 }
